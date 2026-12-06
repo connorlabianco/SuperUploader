@@ -1,2 +1,34 @@
 # SuperUploader
-Chrome extension for uploading multiple files or whole folders to sites that limit uploads to one file at a time. Includes toggles to clean file metadata, zip folders, and convert rejected files to accepted file types, all locally in your browser.
+
+A Chrome extension that fixes annoying file uploads.
+
+Some sites make you upload files one at a time, with an "Add another file" button after each one. SuperUploader lets you pick all your files (or a whole folder) at once and handles the rest: it uploads them all together if the site allows it, or one by one if it doesn't.
+
+It can also remove hidden information from your files before they upload, zip folders, convert files a site won't accept, and shrink files that are too big.
+
+**Everything happens in your browser. Your files are never sent anywhere except the site you're uploading to.**
+
+> Status: just getting started. Features are being added one at a time; see the roadmap below.
+
+## Roadmap
+
+- [ ] Popup with "On for this site" checkbox
+- [ ] Upload all files at once on sites that allow multiple files
+- [ ] Upload one by one on sites with an "Add another file" button
+- [ ] Tell you when a site only allows 1 file
+- [ ] Upload progress on the page
+- [ ] Upload a whole folder
+- [ ] Drag and drop folders
+- [ ] Zip multiple files or a folder into one upload
+- [ ] Remove hidden metadata from photos
+- [ ] Remove hidden metadata from Word, Excel and PowerPoint files
+- [ ] Remove hidden metadata from PDFs
+- [ ] Remove hidden metadata from videos and audio
+- [ ] Settings page
+- [ ] Convert files a site won't accept (for example iPhone HEIC photos to JPG)
+- [ ] Shrink photos that are over a site's size limit
+- [ ] "Teach this site" for unusual upload pages
+
+## License
+
+MIT. See [LICENSE](LICENSE).
