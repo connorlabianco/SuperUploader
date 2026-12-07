@@ -1,35 +1,36 @@
 // Popup: the "On for this site" checkbox.
-// Sites the user turns off are saved in chrome.storage.sync as a list of
-// hostnames (e.g. "example.com"). Every other site is on.
+// Sites the user turns off are saved as a list of hostnames
+// (e.g. "example.com"). Every other site is on.
 
-const toggle = document.getElementById("site-on");
+const siteOn = document.getElementById("site-on");
 
-// Returns the hostname of the current tab, or null for pages like
+// The current tab's hostname. Hostname is null for pages like
 // chrome://extensions or the New Tab page, where uploads can't happen.
-async function currentSite() {
+async function currentTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tab || !tab.url) return null;
-  const url = new URL(tab.url);
-  return url.protocol === "http:" || url.protocol === "https:" ? url.hostname : null;
+  let site = null;
+  try {
+    const url = new URL(tab.url);
+    if (url.protocol === "http:" || url.protocol === "https:") site = url.hostname;
+  } catch {}
+  return { tab, site };
 }
 
 async function load() {
-  const site = await currentSite();
+  const settings = await suGetSettings();
+  const { site } = await currentTab();
+
   if (!site) {
-    toggle.checked = false;
-    toggle.disabled = true;
+    siteOn.checked = false;
+    siteOn.disabled = true;
     return;
   }
 
-  const { disabledSites } = await chrome.storage.sync.get({ disabledSites: [] });
-  toggle.checked = !disabledSites.includes(site);
-
-  toggle.addEventListener("change", async () => {
-    const { disabledSites } = await chrome.storage.sync.get({ disabledSites: [] });
+  siteOn.checked = !settings.disabledSites.includes(site);
+  siteOn.addEventListener("change", async () => {
+    const { disabledSites } = await suGetSettings();
     const others = disabledSites.filter((s) => s !== site);
-    await chrome.storage.sync.set({
-      disabledSites: toggle.checked ? others : [...others, site],
-    });
+    await suSaveSettings({ disabledSites: siteOn.checked ? others : [...others, site] });
   });
 }
 
