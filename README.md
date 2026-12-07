@@ -29,6 +29,13 @@ It can also remove hidden information from your files before they upload, zip fo
 - [ ] Shrink photos that are over a site's size limit
 - [ ] "Teach this site" for unusual upload pages
 
+## Project layout
+
+```
+icons/                 Toolbar icons
+scripts/make_icons.py  Redraws the icons (needs Pillow)
+```
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
