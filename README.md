@@ -8,7 +8,6 @@ It can also remove hidden information from your files before they upload, zip fo
 
 **Everything happens in your browser. Your files are never sent anywhere except the site you're uploading to.**
 
-> Status: just getting started. Features are being added one at a time; see the roadmap below.
 
 ## Install (development version)
 
@@ -18,9 +17,13 @@ It can also remove hidden information from your files before they upload, zip fo
 4. Click **Load unpacked** and choose the repository folder.
 5. Pin SuperUploader from the puzzle-piece menu so its icon stays in your toolbar.
 
+## How to use
+
+- Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
+
 ## Roadmap
 
-- [ ] Popup with "On for this site" checkbox
+- [x] Popup with "On for this site" checkbox
 - [ ] Upload all files at once on sites that allow multiple files
 - [ ] Upload one by one on sites with an "Add another file" button
 - [ ] Tell you when a site only allows 1 file
@@ -41,6 +44,7 @@ It can also remove hidden information from your files before they upload, zip fo
 
 ```
 manifest.json          Extension manifest (Manifest V3)
+popup/                 The toolbar popup
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
 ```

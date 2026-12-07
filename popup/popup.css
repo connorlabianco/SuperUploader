@@ -1,0 +1,74 @@
+/* Plain Chrome look: system font, Chrome's light and dark colors,
+   and simple outlined checkboxes. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --text: #1f1f1f;
+  --divider: #e0e0e0;
+  --accent: #0b57d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #292a2d;
+    --text: #e8eaed;
+    --divider: #3c4043;
+    --accent: #8ab4f8;
+  }
+}
+
+body {
+  margin: 0;
+  width: 240px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.header {
+  padding: 10px 12px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--divider);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+/* Outlined box with a checkmark in the same color, no fill */
+input[type="checkbox"] {
+  appearance: none;
+  position: relative;
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--text);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 4.5px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--text);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:disabled,
+.row:has(input:disabled) {
+  opacity: 0.5;
+}
