@@ -8,6 +8,7 @@ It can also remove hidden information from your files before they upload, zip fo
 
 **Everything happens in your browser. Your files are never sent anywhere except the site you're uploading to.**
 
+> Status: early development. Features are being added one at a time; see the roadmap below.
 
 ## Install (development version)
 
