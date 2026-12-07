@@ -46,6 +46,7 @@ It can also remove hidden information from your files before they upload, zip fo
 ```
 manifest.json          Extension manifest (Manifest V3)
 shared/                Settings and defaults used everywhere
+content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
