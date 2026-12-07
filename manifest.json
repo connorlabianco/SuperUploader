@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "SuperUploader",
+  "version": "0.1.0",
+  "description": "Upload many files or whole folders to any site, even ones that take one at a time.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "SuperUploader",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  }
+}

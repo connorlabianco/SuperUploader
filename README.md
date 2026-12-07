@@ -10,6 +10,14 @@ It can also remove hidden information from your files before they upload, zip fo
 
 > Status: just getting started. Features are being added one at a time; see the roadmap below.
 
+## Install (development version)
+
+1. Download or clone this repository.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the repository folder.
+5. Pin SuperUploader from the puzzle-piece menu so its icon stays in your toolbar.
+
 ## Roadmap
 
 - [ ] Popup with "On for this site" checkbox
@@ -32,6 +40,7 @@ It can also remove hidden information from your files before they upload, zip fo
 ## Project layout
 
 ```
+manifest.json          Extension manifest (Manifest V3)
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
 ```
