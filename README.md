@@ -20,12 +20,13 @@ It can also remove hidden information from your files before they upload, zip fo
 
 ## How to use
 
+- **Pick several files at once** on any upload button, even ones that normally take one file.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap
 
 - [x] Popup with "On for this site" checkbox
-- [ ] Upload all files at once on sites that allow multiple files
+- [x] Upload all files at once on sites that allow multiple files
 - [ ] Upload one by one on sites with an "Add another file" button
 - [ ] Tell you when a site only allows 1 file
 - [ ] Upload progress on the page
@@ -46,6 +47,7 @@ It can also remove hidden information from your files before they upload, zip fo
 ```
 manifest.json          Extension manifest (Manifest V3)
 shared/                Settings and defaults used everywhere
+content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)

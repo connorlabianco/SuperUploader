@@ -1,4 +1,5 @@
-// Finds a site's "Add another file" button.
+// Finds a site's "Add another file" button, and works out when the site
+// has finished with one file and is ready for the next.
 
 (function () {
   // Button text that means "add another file".
@@ -53,5 +54,61 @@
       }
     }
     return bestDist <= 12 ? best : null;
+  };
+
+  // Is the page showing an upload in progress?
+  function busy() {
+    for (const el of document.querySelectorAll(
+      'progress, [role="progressbar"], [aria-busy="true"]'
+    )) {
+      if (!SU.isVisible(el)) continue;
+      if (el.getAttribute("aria-busy") === "true") return true;
+      if (el.tagName === "PROGRESS") {
+        if (!el.hasAttribute("value") || el.value < el.max) return true;
+        continue;
+      }
+      const now = el.getAttribute("aria-valuenow");
+      if (now === null) return true; // spinning, no percentage
+      if (+now < +(el.getAttribute("aria-valuemax") || 100)) return true;
+    }
+    return false;
+  }
+
+  // Resolves once the page has stopped changing for `quietMs`.
+  function quiet(quietMs, maxMs) {
+    return new Promise((resolve) => {
+      let timer = setTimeout(done, quietMs);
+      const stop = setTimeout(done, maxMs);
+      const obs = new MutationObserver(() => {
+        clearTimeout(timer);
+        timer = setTimeout(done, quietMs);
+      });
+      obs.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        characterData: true,
+      });
+      function done() {
+        obs.disconnect();
+        clearTimeout(timer);
+        clearTimeout(stop);
+        resolve();
+      }
+    });
+  }
+
+  // Waits until the site looks ready for the next file:
+  // the user's chosen pause, no progress bars, and the page settled.
+  SU.waitReady = async function () {
+    await SU.sleep(SU.settings.waitBetweenMs);
+    const start = Date.now();
+    while (Date.now() - start < 60000) {
+      if (!busy()) {
+        await quiet(400, 3000);
+        if (!busy()) return;
+      }
+      await SU.sleep(300);
+    }
   };
 })();
