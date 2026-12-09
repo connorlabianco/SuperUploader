@@ -15,6 +15,7 @@
         "shared/settings.js",
         "content/core.js",
         "content/ui.js",
+        "content/progress.js",
         "content/detect.js",
         "content/picker.js",
         "content/one-by-one.js",
