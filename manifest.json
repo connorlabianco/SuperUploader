@@ -17,7 +17,8 @@
         "content/ui.js",
         "content/detect.js",
         "content/picker.js",
-        "content/one-by-one.js"
+        "content/one-by-one.js",
+        "content/single-file.js"
       ]
     }
   ],

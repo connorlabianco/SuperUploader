@@ -22,6 +22,7 @@ It can also remove hidden information from your files before they upload, zip fo
 
 - **Pick several files at once** on any upload button, even ones that normally take one file.
 - On sites that take one file per upload box, SuperUploader **adds them one at a time**: it waits for the site, clicks "Add another file", and fills in the next file.
+- If a site truly accepts only one file, SuperUploader tells you.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap
@@ -29,7 +30,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - [x] Popup with "On for this site" checkbox
 - [x] Upload all files at once on sites that allow multiple files
 - [x] Upload one by one on sites with an "Add another file" button
-- [ ] Tell you when a site only allows 1 file
+- [x] Tell you when a site only allows 1 file
 - [ ] Upload progress on the page
 - [ ] Upload a whole folder
 - [ ] Drag and drop folders
