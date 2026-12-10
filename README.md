@@ -25,7 +25,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - If a site truly accepts only one file, SuperUploader tells you.
 - A small box on the page shows progress, like "Uploading 3 of 8: invoice.pdf".
 - **Upload a whole folder:** hold Alt (Option on a Mac) while clicking an upload button.
-- **Drag and drop folders** onto upload boxes.
+- **Drag and drop folders** onto upload boxes and drop zones.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap
