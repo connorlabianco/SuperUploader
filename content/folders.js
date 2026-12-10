@@ -1,5 +1,6 @@
 // Whole-folder uploads.
 // - Hold Alt (Option on Mac) while clicking an upload button to pick a folder.
+// - Reads every file inside a folder, including subfolders.
 
 (function () {
   // System files nobody means to upload.
@@ -18,6 +19,28 @@
     const kept = files.filter((f) => !JUNK.test(f.name) && !f.name.startsWith("."));
     ctx.folderName = SU.folderNameOf(kept);
     return kept;
+  };
+
+  // Reads all files from dropped folder entries, keeping their paths.
+  SU.readEntries = async function (entries) {
+    const files = [];
+    async function walk(entry) {
+      if (entry.isFile) {
+        const file = await new Promise((res, rej) => entry.file(res, rej));
+        SU.paths.set(file, entry.fullPath.replace(/^\//, ""));
+        files.push(file);
+      } else if (entry.isDirectory) {
+        const reader = entry.createReader();
+        // readEntries returns results in batches until it returns none.
+        for (;;) {
+          const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+          if (!batch.length) break;
+          for (const child of batch) await walk(child);
+        }
+      }
+    }
+    for (const entry of entries) await walk(entry);
+    return files;
   };
 
   // Alt-click: switch the picker to choosing a folder.
