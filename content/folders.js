@@ -2,6 +2,9 @@
 // - Hold Alt (Option on Mac) while clicking an upload button to pick a folder.
 
 (function () {
+  // System files nobody means to upload.
+  const JUNK = /^(\.ds_store|thumbs\.db|desktop\.ini|\._.*)$/i;
+
   // Name of the folder the files came from, if they all came from one.
   SU.folderNameOf = function (files) {
     const first = SU.pathOf(files[0] || { name: "" });
@@ -10,10 +13,11 @@
     return files.every((f) => SU.pathOf(f).startsWith(top + "/")) ? top : null;
   };
 
-  // Notes the folder name.
+  // Drops hidden and system files, and notes the folder name.
   SU.prepareFiles = function (files, ctx) {
-    ctx.folderName = SU.folderNameOf(files);
-    return files;
+    const kept = files.filter((f) => !JUNK.test(f.name) && !f.name.startsWith("."));
+    ctx.folderName = SU.folderNameOf(kept);
+    return kept;
   };
 
   // Alt-click: switch the picker to choosing a folder.
