@@ -19,7 +19,8 @@
         "content/detect.js",
         "content/picker.js",
         "content/one-by-one.js",
-        "content/single-file.js"
+        "content/single-file.js",
+        "content/folders.js"
       ]
     }
   ],
