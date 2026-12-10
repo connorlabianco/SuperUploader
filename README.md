@@ -24,6 +24,8 @@ It can also remove hidden information from your files before they upload, zip fo
 - On sites that take one file per upload box, SuperUploader **adds them one at a time**: it waits for the site, clicks "Add another file", and fills in the next file.
 - If a site truly accepts only one file, SuperUploader tells you.
 - A small box on the page shows progress, like "Uploading 3 of 8: invoice.pdf".
+- **Upload a whole folder:** hold Alt (Option on a Mac) while clicking an upload button.
+- **Drag and drop folders** onto upload boxes.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap
@@ -33,8 +35,8 @@ It can also remove hidden information from your files before they upload, zip fo
 - [x] Upload one by one on sites with an "Add another file" button
 - [x] Tell you when a site only allows 1 file
 - [x] Upload progress on the page
-- [ ] Upload a whole folder
-- [ ] Drag and drop folders
+- [x] Upload a whole folder
+- [x] Drag and drop folders
 - [ ] Zip multiple files or a folder into one upload
 - [ ] Remove hidden metadata from photos
 - [ ] Remove hidden metadata from Word, Excel and PowerPoint files
