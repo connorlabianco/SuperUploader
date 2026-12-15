@@ -27,7 +27,9 @@
         "content/dragdrop.js",
         "content/libs.js",
         "content/zip.js",
-        "content/exif.js"
+        "content/exif.js",
+        "content/meta-core.js",
+        "content/meta-jpeg.js"
       ]
     }
   ],
