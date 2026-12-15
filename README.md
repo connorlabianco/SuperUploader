@@ -22,10 +22,11 @@ It can also remove hidden information from your files before they upload, zip fo
 
 - **Pick several files at once** on any upload button, even ones that normally take one file.
 - On sites that take one file per upload box, SuperUploader **adds them one at a time**: it waits for the site, clicks "Add another file", and fills in the next file.
-- If a site truly accepts only one file, SuperUploader tells you.
+- If a site truly accepts only one file, SuperUploader tells you and offers to zip them into one upload instead.
 - A small box on the page shows progress, like "Uploading 3 of 8: invoice.pdf".
 - **Upload a whole folder:** hold Alt (Option on a Mac) while clicking an upload button.
 - **Drag and drop folders** onto upload boxes and drop zones.
+- When you pick several files or a folder, SuperUploader asks if you want to **create a zip**.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap
@@ -37,7 +38,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - [x] Upload progress on the page
 - [x] Upload a whole folder
 - [x] Drag and drop folders
-- [ ] Zip multiple files or a folder into one upload
+- [x] Zip multiple files or a folder into one upload
 - [ ] Remove hidden metadata from photos
 - [ ] Remove hidden metadata from Word, Excel and PowerPoint files
 - [ ] Remove hidden metadata from PDFs
@@ -51,13 +52,15 @@ It can also remove hidden information from your files before they upload, zip fo
 
 ```
 manifest.json          Extension manifest (Manifest V3)
+background.js          Service worker: loads libraries when needed
 shared/                Settings and defaults used everywhere
 content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
+lib/                   Third-party libraries (see THIRD_PARTY_NOTICES.md)
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
 ```
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Included libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
