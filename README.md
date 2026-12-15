@@ -54,10 +54,11 @@ manifest.json          Extension manifest (Manifest V3)
 shared/                Settings and defaults used everywhere
 content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
+lib/                   Third-party libraries (see THIRD_PARTY_NOTICES.md)
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
 ```
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Included libraries are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
