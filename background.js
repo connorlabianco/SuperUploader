@@ -4,6 +4,7 @@
 
 const LIBS = {
   fflate: ["lib/fflate.min.js"],
+  pdflib: ["lib/pdf-lib.min.js"],
 };
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
