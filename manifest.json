@@ -29,7 +29,9 @@
         "content/zip.js",
         "content/exif.js",
         "content/meta-core.js",
-        "content/meta-jpeg.js"
+        "content/meta-jpeg.js",
+        "content/meta-png.js",
+        "content/meta-webp.js"
       ]
     }
   ],
