@@ -3,8 +3,11 @@
   "name": "SuperUploader",
   "version": "0.1.0",
   "description": "Upload many files or whole folders to any site, even ones that take one at a time.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
@@ -21,7 +24,8 @@
         "content/one-by-one.js",
         "content/single-file.js",
         "content/folders.js",
-        "content/dragdrop.js"
+        "content/dragdrop.js",
+        "content/libs.js"
       ]
     }
   ],

@@ -51,6 +51,7 @@ It can also remove hidden information from your files before they upload, zip fo
 
 ```
 manifest.json          Extension manifest (Manifest V3)
+background.js          Service worker: loads libraries when needed
 shared/                Settings and defaults used everywhere
 content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
