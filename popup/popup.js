@@ -3,6 +3,7 @@
 // (e.g. "example.com"). Every other site is on.
 
 const siteOn = document.getElementById("site-on");
+const removeMetadata = document.getElementById("remove-metadata");
 const zipFolders = document.getElementById("zip-folders");
 
 // The current tab's hostname. Hostname is null for pages like
@@ -21,8 +22,12 @@ async function load() {
   const settings = await suGetSettings();
   const { site } = await currentTab();
 
+  removeMetadata.checked = settings.removeMetadata;
   zipFolders.checked = settings.zipDroppedFolders;
 
+  removeMetadata.addEventListener("change", () =>
+    suSaveSettings({ removeMetadata: removeMetadata.checked })
+  );
   zipFolders.addEventListener("change", () =>
     suSaveSettings({ zipDroppedFolders: zipFolders.checked })
   );
