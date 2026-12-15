@@ -25,7 +25,8 @@
         "content/single-file.js",
         "content/folders.js",
         "content/dragdrop.js",
-        "content/libs.js"
+        "content/libs.js",
+        "content/zip.js"
       ]
     }
   ],
