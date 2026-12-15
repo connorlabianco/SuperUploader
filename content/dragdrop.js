@@ -59,7 +59,10 @@
     if (SU.prepareFiles) files = SU.prepareFiles(files, ctx);
     if (!files.length) return;
     try {
-      const list = await SU.runProcessors(files, ctx);
+      const zip = ctx.folderName && SU.settings.zipDroppedFolders && SU.makeZip;
+      if (zip) ctx.zipping = true;
+      let list = await SU.runProcessors(files, ctx);
+      if (zip && list.length) list = [await SU.makeZip(list, ctx)];
       if (list.length) replayDrop(target, list, point);
       if (SU.progress) SU.progress.finished(list.length);
     } catch (err) {

@@ -1,8 +1,9 @@
-// Popup: the "On for this site" checkbox.
+// Popup: quick switches for the current site.
 // Sites the user turns off are saved as a list of hostnames
 // (e.g. "example.com"). Every other site is on.
 
 const siteOn = document.getElementById("site-on");
+const zipFolders = document.getElementById("zip-folders");
 
 // The current tab's hostname. Hostname is null for pages like
 // chrome://extensions or the New Tab page, where uploads can't happen.
@@ -19,6 +20,12 @@ async function currentTab() {
 async function load() {
   const settings = await suGetSettings();
   const { site } = await currentTab();
+
+  zipFolders.checked = settings.zipDroppedFolders;
+
+  zipFolders.addEventListener("change", () =>
+    suSaveSettings({ zipDroppedFolders: zipFolders.checked })
+  );
 
   if (!site) {
     siteOn.checked = false;
