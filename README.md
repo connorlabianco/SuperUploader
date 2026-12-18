@@ -27,7 +27,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - **Upload a whole folder:** hold Alt (Option on a Mac) while clicking an upload button.
 - **Drag and drop folders** onto upload boxes and drop zones.
 - When you pick several files or a folder, SuperUploader asks if you want to **create a zip**. Turn on "Zip dropped folders" in the popup to zip folders you drag in.
-- **Removes hidden metadata** (location, device, author, dates) from photos (JPG, PNG, WebP), Word, Excel and PowerPoint files and PDFs before they upload. Photo rotation is kept, and photos aren't re-saved, so there's no quality loss.
+- **Removes hidden metadata** (location, device, author, dates) from photos (JPG, PNG, WebP), Word, Excel and PowerPoint files, PDFs and videos before they upload. Photo rotation is kept, and photos aren't re-saved, so there's no quality loss.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 
 ## Roadmap

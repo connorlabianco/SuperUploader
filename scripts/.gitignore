@@ -1,0 +1,12 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Packaged builds for the Chrome Web Store
+*.zip
+*.crx
+*.pem

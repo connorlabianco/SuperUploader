@@ -33,7 +33,8 @@
         "content/meta-png.js",
         "content/meta-webp.js",
         "content/meta-office.js",
-        "content/meta-pdf.js"
+        "content/meta-pdf.js",
+        "content/meta-av.js"
       ]
     }
   ],
