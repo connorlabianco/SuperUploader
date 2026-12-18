@@ -46,4 +46,9 @@ async function load() {
   });
 }
 
+document.getElementById("open-settings").addEventListener("click", () => {
+  chrome.runtime.openOptionsPage();
+  window.close();
+});
+
 load();

@@ -29,6 +29,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - When you pick several files or a folder, SuperUploader asks if you want to **create a zip**. Turn on "Zip dropped folders" in the popup to zip folders you drag in.
 - **Removes hidden metadata** (location, device, author, dates) from photos (JPG, PNG, WebP), Word, Excel and PowerPoint files, PDFs and videos and audio before they upload. Photo rotation is kept, and photos aren't re-saved, so there's no quality loss. If metadata can't be removed, the file isn't uploaded and you're told why.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
+- Every option has an explanation on the **settings page** (the gear in the popup).
 
 ## Roadmap
 
@@ -44,7 +45,7 @@ It can also remove hidden information from your files before they upload, zip fo
 - [x] Remove hidden metadata from Word, Excel and PowerPoint files
 - [x] Remove hidden metadata from PDFs
 - [x] Remove hidden metadata from videos and audio
-- [ ] Settings page
+- [x] Settings page
 - [ ] Convert files a site won't accept (for example iPhone HEIC photos to JPG)
 - [ ] Shrink photos that are over a site's size limit
 - [ ] "Teach this site" for unusual upload pages
@@ -57,6 +58,7 @@ background.js          Service worker: loads libraries when needed
 shared/                Settings and defaults used everywhere
 content/               Runs on web pages: catches uploads and prepares files
 popup/                 The toolbar popup
+options/               The settings page
 lib/                   Third-party libraries (see THIRD_PARTY_NOTICES.md)
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)

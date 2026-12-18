@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SuperUploader settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="topbar">
+    <img src="../icons/icon32.png" alt="" width="24" height="24">
+    <span>SuperUploader settings</span>
+  </header>
+
+  <div class="layout">
+    <nav aria-label="Settings sections">
+      <a href="#general">General</a>
+      <a href="#sites">Sites</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <main>
+      <section id="general">
+        <h1>General</h1>
+        <div class="card">
+          <label class="row">
+            <span class="text"><span>Turn on SuperUploader</span>
+              <span class="desc">Handles file uploads on websites. Turn off to use every site's normal upload button.</span></span>
+            <input type="checkbox" data-key="enabled">
+          </label>
+          <label class="row">
+            <span class="text"><span>Offer to zip when I pick several files</span>
+              <span class="desc">Asks "Create zip?" when you pick more than one file or a folder.</span></span>
+            <input type="checkbox" data-key="offerZip">
+          </label>
+          <label class="row">
+            <span class="text"><span>Zip folders I drag in</span>
+              <span class="desc">On: a folder you drag onto an upload box becomes one .zip file. Off: every file in the folder uploads separately.</span></span>
+            <input type="checkbox" data-key="zipDroppedFolders">
+          </label>
+          <label class="row">
+            <span class="text"><span>Show upload progress</span>
+              <span class="desc">Shows a small box on the page, like "Uploading 3 of 8", while files upload.</span></span>
+            <input type="checkbox" data-key="showProgress">
+          </label>
+          <label class="row">
+            <span class="text"><span>Wait between files</span>
+              <span class="desc">Pauses between uploads so sites don't block you for uploading too fast.</span></span>
+            <select data-key="waitBetweenMs" data-type="number">
+              <option value="0">None</option>
+              <option value="1000">1 second</option>
+              <option value="3000">3 seconds</option>
+            </select>
+          </label>
+        </div>
+        <p class="intro">Tip: hold Alt (Option on a Mac) while clicking an upload button to pick a whole folder.</p>
+      </section>
+
+
+
+
+      <section id="sites" hidden>
+        <h1>Sites</h1>
+        <div class="card">
+          <h2>Turned off on these sites</h2>
+          <div id="disabled-list"></div>
+          <form class="row" id="add-site">
+            <input type="text" id="add-site-name" placeholder="example.com" aria-label="Site to turn off" style="flex:1">
+            <button type="submit">Add</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="about" hidden>
+        <h1>About SuperUploader</h1>
+        <div class="card">
+          <div class="row">
+            <span class="text"><span id="version">Version</span></span>
+          </div>
+          <div class="row">
+            <span class="text"><span>Your files stay on your computer</span>
+              <span class="desc">Zipping, converting, shrinking and metadata removal all happen in your browser. Nothing is sent to us or anyone else.</span></span>
+          </div>
+          <div class="row">
+            <span class="text"><span>Report a broken site</span>
+              <span class="desc">Tell us about a site where uploads don't work right.</span></span>
+            <a id="report" class="button" href="#" target="_blank" rel="noopener">Report</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
