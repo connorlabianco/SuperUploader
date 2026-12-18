@@ -34,7 +34,8 @@
         "content/meta-webp.js",
         "content/meta-office.js",
         "content/meta-pdf.js",
-        "content/meta-av.js"
+        "content/meta-av.js",
+        "content/meta-failure.js"
       ]
     }
   ],

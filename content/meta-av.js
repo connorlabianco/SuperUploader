@@ -1,7 +1,9 @@
-// Video metadata.
+// Video and audio metadata.
 // MP4 / MOV / M4A: location, device make and model, and dates live in
 //   "udta" and "meta" boxes. They're renamed to "free" (empty space) so
 //   nothing else in the file has to move. Creation dates are zeroed.
+// MP3: removes ID3 tags (title/artist tags can include personal info,
+//   recording device and dates).
 
 (function () {
   const ascii = (b, at) => String.fromCharCode(b[at], b[at + 1], b[at + 2], b[at + 3]);
@@ -49,6 +51,24 @@
     return out;
   }
 
+  function cleanMp3(bytes, o) {
+    if (!o.avLocation && !o.avDeviceDates) return null;
+    let start = 0;
+    // ID3v2 tags at the start (there can be more than one).
+    while (start + 10 <= bytes.length && ascii(bytes, start).startsWith("ID3")) {
+      const b = bytes.subarray(start + 6, start + 10);
+      const size = (b[0] << 21) | (b[1] << 14) | (b[2] << 7) | b[3];
+      const footer = bytes[start + 5] & 0x10 ? 10 : 0;
+      start += 10 + size + footer;
+    }
+    let end = bytes.length;
+    // ID3v1 tag: the last 128 bytes, starting with "TAG".
+    if (end - start >= 128 && ascii(bytes, end - 128).startsWith("TAG")) end -= 128;
+    if (start >= end) throw SU.cleanError("the file is damaged");
+    if (start === 0 && end === bytes.length) return null;
+    return bytes.slice(start, end);
+  }
+
   SU.addCleaner({
     name: "mp4",
     extensions: /\.(mp4|m4v|m4a|mov|3gp)$/i,
@@ -56,4 +76,11 @@
     clean: cleanMp4,
   });
 
+  SU.addCleaner({
+    name: "mp3",
+    extensions: /\.mp3$/i,
+    matches: (b, file) =>
+      /\.mp3$/i.test(file.name) && (ascii(b, 0).startsWith("ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)),
+    clean: cleanMp3,
+  });
 })();
