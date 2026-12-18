@@ -14,6 +14,7 @@
   <div class="layout">
     <nav aria-label="Settings sections">
       <a href="#general">General</a>
+      <a href="#metadata">Metadata</a>
       <a href="#sites">Sites</a>
       <a href="#about">About</a>
     </nav>
@@ -55,6 +56,100 @@
         <p class="intro">Tip: hold Alt (Option on a Mac) while clicking an upload button to pick a whole folder.</p>
       </section>
 
+      <section id="metadata" hidden>
+        <h1>Metadata</h1>
+        <p class="intro">Files carry hidden information, like where a photo was taken or who wrote a document. Choose what gets removed before a file uploads. Options marked in yellow can change the file, so they start off.</p>
+        <div class="card">
+          <label class="row">
+            <span class="text"><span>Remove metadata</span>
+              <span class="desc">Turn off to upload files exactly as they are.</span></span>
+            <input type="checkbox" data-key="removeMetadata">
+          </label>
+        </div>
+        <div class="card">
+          <h2>Photos (JPG, PNG, WebP)</h2>
+          <label class="row">
+            <span class="text"><span>Location</span>
+              <span class="desc">The GPS position where the photo was taken.</span></span>
+            <input type="checkbox" data-key="meta.photoLocation">
+          </label>
+          <label class="row">
+            <span class="text"><span>Camera and phone details</span>
+              <span class="desc">Make, model, serial number, lens, editing app and owner name.</span></span>
+            <input type="checkbox" data-key="meta.photoCamera">
+          </label>
+          <label class="row">
+            <span class="text"><span>Date and time</span>
+              <span class="desc">When the photo was taken and last edited.</span></span>
+            <input type="checkbox" data-key="meta.photoDates">
+          </label>
+          <label class="row">
+            <span class="text"><span>Keep rotation</span>
+              <span class="desc">Keeps the tag that tells apps which way is up, so photos don't show sideways. It doesn't identify you.</span></span>
+            <input type="checkbox" data-key="meta.keepRotation">
+          </label>
+          <label class="row">
+            <span class="text"><span>Remove color profile<span class="warn">Can change colors</span></span>
+              <span class="desc">Tells apps how to display colors. Removing it can make photos look dull.</span></span>
+            <input type="checkbox" data-key="meta.photoColorProfile">
+          </label>
+        </div>
+        <div class="card">
+          <h2>Documents (Word, Excel, PowerPoint)</h2>
+          <label class="row">
+            <span class="text"><span>Author and company</span>
+              <span class="desc">Names of who created and last saved the file.</span></span>
+            <input type="checkbox" data-key="meta.docAuthor">
+          </label>
+          <label class="row">
+            <span class="text"><span>Dates and editing time</span>
+              <span class="desc">When it was created, last saved and printed, and total time spent editing.</span></span>
+            <input type="checkbox" data-key="meta.docDates">
+          </label>
+          <label class="row">
+            <span class="text"><span>Comments and tracked changes<span class="warn">Can change content</span></span>
+              <span class="desc">Word files only. Deletes comments and keeps tracked changes as final text. This can change what the document says.</span></span>
+            <input type="checkbox" data-key="meta.docComments">
+          </label>
+        </div>
+        <div class="card">
+          <h2>PDFs</h2>
+          <label class="row">
+            <span class="text"><span>Author, title and app</span>
+              <span class="desc">Who made it, its title and keywords, and which program created it.</span></span>
+            <input type="checkbox" data-key="meta.pdfInfo">
+          </label>
+          <label class="row">
+            <span class="text"><span>Dates</span>
+              <span class="desc">When it was created and last changed.</span></span>
+            <input type="checkbox" data-key="meta.pdfDates">
+          </label>
+        </div>
+        <div class="card">
+          <h2>Videos and audio (MP4, MOV, M4A, MP3)</h2>
+          <label class="row">
+            <span class="text"><span>Location</span>
+              <span class="desc">Where it was recorded.</span></span>
+            <input type="checkbox" data-key="meta.avLocation">
+          </label>
+          <label class="row">
+            <span class="text"><span>Device and dates</span>
+              <span class="desc">The phone or camera used, and when it was recorded. For MP3 files, removes all tags (title, artist and so on).</span></span>
+            <input type="checkbox" data-key="meta.avDeviceDates">
+          </label>
+        </div>
+        <div class="card">
+          <label class="row">
+            <span class="text"><span>If metadata can't be removed</span>
+              <span class="desc">For example, a password-protected PDF, or an iPhone HEIC photo.</span></span>
+            <select data-key="metaFailure">
+              <option value="block">Don't upload, tell me why</option>
+              <option value="ask">Ask me</option>
+              <option value="upload">Upload it anyway</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
 
 
