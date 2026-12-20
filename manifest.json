@@ -35,7 +35,10 @@
         "content/meta-office.js",
         "content/meta-pdf.js",
         "content/meta-av.js",
-        "content/meta-failure.js"
+        "content/meta-failure.js",
+        "content/convert.js",
+        "content/convert-images.js",
+        "content/convert-heic.js"
       ]
     }
   ],
@@ -43,6 +46,19 @@
     "page": "options/options.html",
     "open_in_tab": true
   },
+  "sandbox": {
+    "pages": ["sandbox/heic.html"]
+  },
+  "content_security_policy": {
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; worker-src blob:; child-src blob:; object-src 'none'"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["sandbox/heic.html", "sandbox/heic.js", "lib/heic2any.min.js"],
+      "matches": ["<all_urls>"],
+      "use_dynamic_url": true
+    }
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
