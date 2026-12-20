@@ -16,6 +16,7 @@
       <a href="#general">General</a>
       <a href="#metadata">Metadata</a>
       <a href="#conversion">Conversion</a>
+      <a href="#compression">Compression</a>
       <a href="#sites">Sites</a>
       <a href="#about">About</a>
     </nav>
@@ -187,6 +188,34 @@
         </div>
       </section>
 
+      <section id="compression" hidden>
+        <h1>Compression</h1>
+        <p class="intro">When a photo is over a site's size limit, SuperUploader can shrink it to fit. It finds the limit from the page, like "Max 5 MB".</p>
+        <div class="card">
+          <label class="row">
+            <span class="text"><span>Shrink photos that are too big</span>
+              <span class="desc">Turn off to just get a message when a file is too large.</span></span>
+            <input type="checkbox" data-key="shrink">
+          </label>
+          <label class="row">
+            <span class="text"><span>When a photo is too big</span>
+              <span class="desc">"Ask me" shows Yes, Yes to all and Skip for each file.</span></span>
+            <select data-key="shrinkMode">
+              <option value="ask">Ask me</option>
+              <option value="always">Always shrink</option>
+            </select>
+          </label>
+          <label class="row">
+            <span class="text"><span>Photo quality</span>
+              <span class="desc">Higher keeps more detail but may need to make the photo smaller to fit.</span></span>
+            <select data-key="imageQuality">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
       <section id="sites" hidden>
         <h1>Sites</h1>

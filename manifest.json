@@ -40,7 +40,9 @@
         "content/convert-images.js",
         "content/convert-heic.js",
         "content/convert-word.js",
-        "content/images-to-pdf.js"
+        "content/images-to-pdf.js",
+        "content/size-limit.js",
+        "content/shrink.js"
       ]
     }
   ],
