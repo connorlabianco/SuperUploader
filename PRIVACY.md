@@ -1,0 +1,24 @@
+# SuperUploader Privacy Policy
+
+SuperUploader does not collect, store, send or sell any personal data.
+
+## What happens to your files
+
+When you upload files on a website, SuperUploader may prepare them first: removing hidden metadata, zipping, converting or shrinking them. All of this happens inside your browser, on your computer. Your files are only ever sent to the website you are uploading to, exactly as that website would receive them without SuperUploader.
+
+SuperUploader has no servers. It makes no network requests of its own.
+
+## What SuperUploader saves
+
+Your settings (for example which sites you turned it off for, and which metadata to remove) are saved with Chrome's own storage. If you are signed in to Chrome with sync turned on, Chrome syncs them to your other computers. Nobody else can see them.
+
+## Permissions
+
+- **Read and change data on all websites:** needed to notice when you pick or drop files on any site, and to hand the prepared files to that site.
+- **Storage:** saves your settings.
+- **Scripting:** loads the zip and PDF tools into a page only when a feature needs them.
+- **Active tab:** lets the popup know which site you're on, for "On for this site" and "Teach this site".
+
+## Contact
+
+Questions or problems: open an issue on the project's GitHub page.

@@ -37,8 +37,28 @@
     return Infinity;
   }
 
+  // Element saved with "Teach this site", if any.
+  function taughtButton() {
+    const taught = SU.settings.taughtSites[location.hostname];
+    if (!taught) return null;
+    let el = null;
+    try {
+      el = document.querySelector(taught.selector);
+    } catch {}
+    if (el && SU.isVisible(el)) return el;
+    // Fall back to matching the button's text.
+    return (
+      [...document.querySelectorAll(CANDIDATES)].find(
+        (c) => SU.isVisible(c) && labelOf(c) === taught.text
+      ) || null
+    );
+  }
+
   // Returns the best "add another file" button for this upload box, or null.
   SU.findAddAnother = function (input) {
+    const taught = taughtButton();
+    if (taught) return taught;
+
     let best = null;
     let bestDist = Infinity;
     for (const el of document.querySelectorAll(CANDIDATES)) {

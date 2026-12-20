@@ -8,8 +8,6 @@ It can also remove hidden information from your files before they upload, zip fo
 
 **Everything happens in your browser. Your files are never sent anywhere except the site you're uploading to.**
 
-> Status: early development. Features are being added one at a time; see the roadmap below.
-
 ## Install (development version)
 
 1. Download or clone this repository.
@@ -30,27 +28,9 @@ It can also remove hidden information from your files before they upload, zip fo
 - **Removes hidden metadata** (location, device, author, dates) from photos (JPG, PNG, WebP), Word, Excel and PowerPoint files, PDFs and videos and audio before they upload. Photo rotation is kept, and photos aren't re-saved, so there's no quality loss. If metadata can't be removed, the file isn't uploaded and you're told why.
 - **Converts files a site won't accept** (iPhone HEIC photos to JPG, PNG and WebP to JPG, Word to PDF, images to PDF), after asking: Yes, Yes to all, or Skip.
 - **Shrinks photos** that are over a site's size limit (like "Max 5 MB"), after asking.
+- If SuperUploader can't find a site's "add another file" button, choose **Teach this site** in the popup and click the button once.
 - Turn SuperUploader off for a site with **On for this site** in the toolbar popup.
 - Every option has an explanation on the **settings page** (the gear in the popup).
-
-## Roadmap
-
-- [x] Popup with "On for this site" checkbox
-- [x] Upload all files at once on sites that allow multiple files
-- [x] Upload one by one on sites with an "Add another file" button
-- [x] Tell you when a site only allows 1 file
-- [x] Upload progress on the page
-- [x] Upload a whole folder
-- [x] Drag and drop folders
-- [x] Zip multiple files or a folder into one upload
-- [x] Remove hidden metadata from photos
-- [x] Remove hidden metadata from Word, Excel and PowerPoint files
-- [x] Remove hidden metadata from PDFs
-- [x] Remove hidden metadata from videos and audio
-- [x] Settings page
-- [x] Convert files a site won't accept (for example iPhone HEIC photos to JPG)
-- [x] Shrink photos that are over a site's size limit
-- [ ] "Teach this site" for unusual upload pages
 
 ## Project layout
 
@@ -66,6 +46,10 @@ lib/                   Third-party libraries (see THIRD_PARTY_NOTICES.md)
 icons/                 Toolbar icons
 scripts/make_icons.py  Redraws the icons (needs Pillow)
 ```
+
+## Privacy
+
+SuperUploader collects no data and makes no network requests of its own. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 

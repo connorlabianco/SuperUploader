@@ -5,8 +5,9 @@
 const siteOn = document.getElementById("site-on");
 const removeMetadata = document.getElementById("remove-metadata");
 const zipFolders = document.getElementById("zip-folders");
+const teach = document.getElementById("teach");
 
-// The current tab's hostname. Hostname is null for pages like
+// The current tab and its hostname. Hostname is null for pages like
 // chrome://extensions or the New Tab page, where uploads can't happen.
 async function currentTab() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
@@ -20,7 +21,7 @@ async function currentTab() {
 
 async function load() {
   const settings = await suGetSettings();
-  const { site } = await currentTab();
+  const { tab, site } = await currentTab();
 
   removeMetadata.checked = settings.removeMetadata;
   zipFolders.checked = settings.zipDroppedFolders;
@@ -35,6 +36,7 @@ async function load() {
   if (!site) {
     siteOn.checked = false;
     siteOn.disabled = true;
+    teach.disabled = true;
     return;
   }
 
@@ -43,6 +45,11 @@ async function load() {
     const { disabledSites } = await suGetSettings();
     const others = disabledSites.filter((s) => s !== site);
     await suSaveSettings({ disabledSites: siteOn.checked ? others : [...others, site] });
+  });
+
+  teach.addEventListener("click", async () => {
+    await chrome.tabs.sendMessage(tab.id, { type: "su-teach" }, { frameId: 0 }).catch(() => {});
+    window.close();
   });
 }
 

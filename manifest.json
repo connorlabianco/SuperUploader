@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SuperUploader",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Upload many files or whole folders to any site, even ones that take one at a time. Removes hidden metadata, zips, converts and shrinks files locally.",
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["<all_urls>"],
@@ -42,7 +42,8 @@
         "content/convert-word.js",
         "content/images-to-pdf.js",
         "content/size-limit.js",
-        "content/shrink.js"
+        "content/shrink.js",
+        "content/teach.js"
       ]
     }
   ],

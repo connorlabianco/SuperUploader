@@ -4,6 +4,7 @@
   color-scheme: light dark;
   --bg: #ffffff;
   --text: #1f1f1f;
+  --text-2: #5f6368;
   --divider: #e0e0e0;
   --accent: #0b57d0;
 }
@@ -12,6 +13,7 @@
   :root {
     --bg: #292a2d;
     --text: #e8eaed;
+    --text-2: #9aa0a6;
     --divider: #3c4043;
     --accent: #8ab4f8;
   }
@@ -49,6 +51,25 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
+}
+
+.footer {
+  border-top: 1px solid var(--divider);
+  padding: 8px 12px;
+}
+
+.link-button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link-button:disabled {
+  color: var(--text-2);
+  cursor: default;
 }
 
 /* Outlined box with a checkmark in the same color, no fill */
