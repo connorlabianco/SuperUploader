@@ -38,7 +38,9 @@
         "content/meta-failure.js",
         "content/convert.js",
         "content/convert-images.js",
-        "content/convert-heic.js"
+        "content/convert-heic.js",
+        "content/convert-word.js",
+        "content/images-to-pdf.js"
       ]
     }
   ],

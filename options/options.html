@@ -15,6 +15,7 @@
     <nav aria-label="Settings sections">
       <a href="#general">General</a>
       <a href="#metadata">Metadata</a>
+      <a href="#conversion">Conversion</a>
       <a href="#sites">Sites</a>
       <a href="#about">About</a>
     </nav>
@@ -151,6 +152,40 @@
         </div>
       </section>
 
+      <section id="conversion" hidden>
+        <h1>Conversion</h1>
+        <p class="intro">When a site won't accept a file type, SuperUploader can convert it. Choose which conversions it offers.</p>
+        <div class="card">
+          <label class="row">
+            <span class="text"><span>iPhone photos (HEIC) to JPG</span>
+              <span class="desc">Many sites don't accept iPhone's photo format.</span></span>
+            <input type="checkbox" data-key="convert.heic">
+          </label>
+          <label class="row">
+            <span class="text"><span>PNG and WebP to JPG</span>
+              <span class="desc">For sites that only take JPG. Also converts GIF and BMP.</span></span>
+            <input type="checkbox" data-key="convert.pngWebp">
+          </label>
+          <label class="row">
+            <span class="text"><span>Word to PDF</span>
+              <span class="desc">For sites that only take PDF. Keeps text, headings and bullet points; images, tables and layout are left out.</span></span>
+            <input type="checkbox" data-key="convert.word">
+          </label>
+          <label class="row">
+            <span class="text"><span>Images to PDF</span>
+              <span class="desc">Turns images into a PDF for sites that only take PDF, and can combine several images into one PDF when a site takes only one file.</span></span>
+            <input type="checkbox" data-key="convert.imagesToPdf">
+          </label>
+          <label class="row">
+            <span class="text"><span>When a file needs converting</span>
+              <span class="desc">"Ask me" shows Yes, Yes to all and Skip for each file.</span></span>
+            <select data-key="convertMode">
+              <option value="ask">Ask me</option>
+              <option value="always">Always convert</option>
+            </select>
+          </label>
+        </div>
+      </section>
 
 
       <section id="sites" hidden>
