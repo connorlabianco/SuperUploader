@@ -69,15 +69,13 @@ def lines(paths):
 def files(*globs):
     return sorted({p for g in globs for p in REPO.glob(g) if p.is_file()})
 
-def shipped_zip_bytes():
+def shipped_bytes():
+    """Total size of the files scripts/package.py ships (uncompressed, so
+    the number is the same on every machine)."""
     sys.path.insert(0, str(REPO / "scripts"))
     import package
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-        for path, rel in package.shipped():
-            if rel.as_posix() != "README.md":  # the README can't measure itself
-                z.write(path, rel.as_posix())
-    return len(buf.getvalue())
+    return sum(path.stat().st_size for path, rel in package.shipped() if rel.as_posix() != "README.md")
+
 
 def unit_tests():
     return sum(len(re.findall(r"^test\(", p.read_text(), re.M)) for p in files("tests/unit/*.test.js"))
@@ -238,7 +236,7 @@ The first PDF and Office file on a page also load pdf-lib or fflate (about {size
 
 {table(["Measure", "Value"], [*[[k, f"{v:,} lines"] for k, v in loc.items()],
     ["Third-party libraries (`lib/`)", f"{size(lib_bytes)}, loaded only when a feature needs them"],
-    ["Web Store package (`scripts/package.py`, without this README)", size(shipped_zip_bytes())],
+    ["Extension files shipped (`scripts/package.py`, without this README)", f"{size(shipped_bytes())} before zipping"],
     ["Unit tests", f"{n_unit} (folder reading, `.gitignore` rules, file names)"],
     ["Browser checks", f"{br['total']} regression, {fp['total']} fingerprint, {len(md['formats'])} × 2 forensic cleanings, {len(un['formats'])} × 2 unique uploads"],
     ["CI (`.github/workflows/check.yml`)", "Syntax check of every script, unit tests, browser regression suite, README check"],
@@ -310,6 +308,7 @@ python scripts/make_readme.py
     ["`lib/`", "Third-party libraries and their licences"],
     ["`tests/`", "Browser suites and benchmarks, fixture and recovery tools, test pages (`site/`), fixtures, unit tests"],
     ["`reports/`", "Measured results as JSON"],
+    ["`docs/`", "Website at superuploader.clabianco.fyi (GitHub Pages), including the privacy policy"],
     ["`scripts/`", "README generator, Web Store packager, icon generator"],
 ])}
 

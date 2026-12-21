@@ -1,5 +1,0 @@
-dist/
-*.log
-!keep.log
-# comment
-/sub/local.txt

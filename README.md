@@ -157,9 +157,9 @@ The first PDF and Office file on a page also load pdf-lib or fflate (about 525 K
 | Popup and settings page (`popup/`, `options/`) | 916 lines |
 | Service worker, shared settings, sandbox | 260 lines |
 | Tests and benchmarks (`tests/*.py`, `tests/unit/`) | 1,261 lines |
-| Build scripts (`scripts/`) | 354 lines |
+| Build scripts (`scripts/`) | 352 lines |
 | Third-party libraries (`lib/`) | 2.85 MB, loaded only when a feature needs them |
-| Web Store package (`scripts/package.py`, without this README) | 904 KB |
+| Extension files shipped (`scripts/package.py`, without this README) | 3.10 MB before zipping |
 | Unit tests | 6 (folder reading, `.gitignore` rules, file names) |
 | Browser checks | 20 regression, 18 fingerprint, 11 × 2 forensic cleanings, 17 × 2 unique uploads |
 | CI (`.github/workflows/check.yml`) | Syntax check of every script, unit tests, browser regression suite, README check |
@@ -231,6 +231,7 @@ python scripts/make_readme.py
 | `lib/` | Third-party libraries and their licences |
 | `tests/` | Browser suites and benchmarks, fixture and recovery tools, test pages (`site/`), fixtures, unit tests |
 | `reports/` | Measured results as JSON |
+| `docs/` | Website at superuploader.clabianco.fyi (GitHub Pages), including the privacy policy |
 | `scripts/` | README generator, Web Store packager, icon generator |
 
 ## Limitations

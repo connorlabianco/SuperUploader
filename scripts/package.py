@@ -5,7 +5,7 @@ import json, zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-LEAVE_OUT = {"tests", "reports", "scripts", "dist", ".git", ".github", "node_modules", "__pycache__"}
+LEAVE_OUT = {"tests", "reports", "scripts", "docs", "dist", ".git", ".github", "node_modules", "__pycache__"}
 LEAVE_OUT_FILES = {".gitignore", ".gitattributes", "requirements-dev.txt"}
 
 

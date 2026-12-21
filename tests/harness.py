@@ -14,7 +14,7 @@ TESTS = REPO / "tests"
 FIX = TESTS / "fixtures"          # small fixtures, committed
 WORK = TESTS / ".work"            # generated fixtures and outputs, not committed
 REPORTS = REPO / "reports"
-NOT_SHIPPED = {"tests", "reports", "scripts", ".git", ".github", "node_modules", "__pycache__"}
+NOT_SHIPPED = {"tests", "reports", "scripts", "docs", ".git", ".github", "node_modules", "__pycache__"}
 
 
 # --- The extension under test -------------------------------------------------
