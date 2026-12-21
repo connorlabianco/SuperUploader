@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="slot"><input type="file" class="up"></div>
+<script>
+// Like React changing an input's key: after each pick the element is replaced.
+document.addEventListener('change', e => {
+  if (!e.target.classList.contains('up')) return;
+  record('keyswap', e.target.files);
+  setTimeout(() => { slot.innerHTML = '<input type="file" class="up">'; }, 50);
+});
+</script>

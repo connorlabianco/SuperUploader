@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<up-box id="box"></up-box>
+<script>
+customElements.define('up-box', class extends HTMLElement {
+  constructor() { super(); const r = this.attachShadow({mode:'open'}); r.innerHTML = '<input type="file" id="f" multiple>';
+    const i = r.getElementById('f'); window.inputEvents = 0;
+    i.addEventListener('input', () => window.inputEvents++);
+    i.addEventListener('change', () => record('shadow', i.files)); }
+});
+</script>

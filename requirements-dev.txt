@@ -1,0 +1,11 @@
+# For the tests and benchmarks in tests/. The extension itself needs nothing.
+# Also needs Node.js 20+, ffmpeg, qpdf, poppler-utils (pdftotext, pdftoppm)
+# and libxml2-utils (xmllint).
+playwright>=1.63
+pillow>=13.0
+numpy>=2.5
+pypdf>=6.17
+python-docx>=1.2
+python-pptx>=1.0
+openpyxl>=3.1
+reportlab>=5.0

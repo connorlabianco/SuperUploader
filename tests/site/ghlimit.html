@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="zone" style="width:400px;height:300px;border:2px dashed #888">Drag files here. Maximum 5 files.</div>
+<script>
+window.paths = [];
+async function walk(entry, prefix) {
+  if (entry.isFile) { window.paths.push(prefix + entry.name); }
+  else { const rd = entry.createReader(); for (;;) { const b = await new Promise(r => rd.readEntries(r)); if (!b.length) break; for (const c of b) await walk(c, prefix + entry.name + '/'); } }
+}
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', async e => { e.preventDefault(); for (const i of [...e.dataTransfer.items]) { const en = i.webkitGetAsEntry(); if (en) await walk(en, ''); } });
+</script>

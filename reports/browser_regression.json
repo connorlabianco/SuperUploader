@@ -1,0 +1,93 @@
+{
+  "generated": "2026-12-21",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "passed": 20,
+  "total": 20,
+  "checks": [
+    {
+      "check": "Folder dropped on a drop zone keeps its folder paths (GitHub style)",
+      "passed": true
+    },
+    {
+      "check": "Folder dropped on an upload box is not flattened",
+      "passed": true
+    },
+    {
+      "check": "With \"Zip dropped folders\" on, a dropped folder becomes one zip with paths",
+      "passed": true
+    },
+    {
+      "check": "Dropped photo is cleaned and delivered once; the hover state clears",
+      "passed": true
+    },
+    {
+      "check": "A refused drop still clears the drop zone's hover state",
+      "passed": true
+    },
+    {
+      "check": "Drop zone that reads folder entries gets every file, photo cleaned",
+      "passed": true
+    },
+    {
+      "check": "iPhone HEIC photo dropped on a JPG-only zone arrives as JPG",
+      "passed": true
+    },
+    {
+      "check": "Empty file is delivered unchanged",
+      "passed": true
+    },
+    {
+      "check": "Drop zone using file system handles gets the cleaned photo",
+      "passed": true
+    },
+    {
+      "check": "Upload box inside a shadow root: cleaned, change event fired once",
+      "passed": true
+    },
+    {
+      "check": "One-by-one uploads stay within the right form section",
+      "passed": true
+    },
+    {
+      "check": "An \"Add to cart\" button is never taken for \"Add another file\"",
+      "passed": true
+    },
+    {
+      "check": "Single-file box next to a cart button gets one file",
+      "passed": true
+    },
+    {
+      "check": "Box the site replaces after each file still gets all 3 files",
+      "passed": true
+    },
+    {
+      "check": "Disabled extra boxes are not filled",
+      "passed": true
+    },
+    {
+      "check": "Review list: Enter uploads the files separately",
+      "passed": true
+    },
+    {
+      "check": "A system file picked on purpose is kept",
+      "passed": true
+    },
+    {
+      "check": "Site with \"Add another file\" buttons gets all 3 files, photo cleaned",
+      "passed": true
+    },
+    {
+      "check": "Site that opens a new picker per file gets all 3 files, photo cleaned",
+      "passed": true
+    },
+    {
+      "check": "Site that clears its box after each file gets all 3 files, photo cleaned",
+      "passed": true
+    }
+  ]
+}

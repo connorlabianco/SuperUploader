@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="zone" style="width:300px;height:200px;border:2px dashed #888">Drop (entries, like jQuery File Upload / Fine Uploader)</div>
+<script>
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', e => {
+  e.preventDefault();
+  if (e.dataTransfer.effectAllowed === 'none') { window.log.push({label:'ignored-effect-none'}); return; }
+  for (const item of [...e.dataTransfer.items]) {
+    const entry = item.webkitGetAsEntry();
+    if (!entry) { window.log.push({label:'no-entry'}); continue; }
+    if (entry.isFile) entry.file(f => record('entry', [f]));
+  }
+});
+</script>

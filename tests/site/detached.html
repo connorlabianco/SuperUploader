@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<button id="attach" type="button">Attach</button>
+<script>
+// Gmail-style: an input that is never added to the page.
+attach.onclick = () => {
+  const i = document.createElement('input'); i.type = 'file';
+  i.addEventListener('change', () => record('detached', i.files));
+  i.click();
+};
+</script>

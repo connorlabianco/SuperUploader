@@ -1,0 +1,9 @@
+<!doctype html><script src="common.js"></script>
+<input type="file" id="hidden" style="display:none">
+<label for="hidden" id="first">Choose file</label>
+<ul id="list"></ul>
+<button id="more" type="button" style="display:none">+ Add more files</button>
+<script>
+hidden.addEventListener('change', () => { record('picker', hidden.files); list.innerHTML += '<li>'+hidden.files[0].name+'</li>'; more.style.display='inline'; });
+more.onclick = () => hidden.click();
+</script>

@@ -1,0 +1,103 @@
+{
+  "generated": "2026-12-21",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Word revision IDs (rsids) removed",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Word document ID and document variables removed",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Word paragraph IDs renumbered, comment reply still linked",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "PowerPoint slide and shape creation IDs removed",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Excel person IDs renumbered",
+      "passed": true
+    },
+    {
+      "fingerprint": "App and encoder names",
+      "check": "Office app name and version emptied",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "PDF file ID removed",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Content credentials (C2PA) box removed from MP4",
+      "passed": true
+    },
+    {
+      "fingerprint": "App and encoder names",
+      "check": "x264 settings text and FFmpeg version removed from MP4",
+      "passed": true
+    },
+    {
+      "fingerprint": "App and encoder names",
+      "check": "MP4 still decodes to identical frames",
+      "passed": true
+    },
+    {
+      "fingerprint": "App and encoder names",
+      "check": "MP3 encoder version blanked",
+      "passed": true
+    },
+    {
+      "fingerprint": "App and encoder names",
+      "check": "MP3 still decodes to identical audio",
+      "passed": true
+    },
+    {
+      "fingerprint": "Unique IDs",
+      "check": "Photo unique ID removed",
+      "passed": true
+    },
+    {
+      "fingerprint": "Compression traces",
+      "check": "Re-saved photo has new quantization tables",
+      "passed": true
+    },
+    {
+      "fingerprint": "Compression traces",
+      "check": "Re-saved photo keeps its rotation (applied to the pixels)",
+      "passed": true
+    },
+    {
+      "fingerprint": "File names",
+      "check": "PXL_20240501_183012345.jpg delivered as photo.jpg",
+      "passed": true
+    },
+    {
+      "fingerprint": "File dates",
+      "check": "Every file delivered with the upload time, not its 2019 date",
+      "passed": true
+    },
+    {
+      "fingerprint": "File dates",
+      "check": "Files that need no cleaning get it too (notes.txt)",
+      "passed": true
+    }
+  ]
+}

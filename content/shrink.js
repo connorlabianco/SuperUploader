@@ -62,6 +62,21 @@
 
   let mozjpegWorks = true;
 
+  // A JPEG re-encoded as JPEG shrinks roughly with its file size. Other
+  // inputs (a lossless PNG, say) are far bigger than the same picture as a
+  // JPEG or WebP, so their file size says little. For those, a small copy
+  // is encoded once to measure bytes per pixel, and the scale is worked
+  // out from that.
+  async function startScale(file, bitmap, type, target, [qlo, qhi], transparent) {
+    if (file.type === "image/jpeg") return Math.min(1, Math.sqrt(target / file.size) * 1.6);
+    const pixels = bitmap.width * bitmap.height;
+    const probeScale = Math.min(1, Math.sqrt(1e6 / pixels)); // about 1 megapixel
+    const probe = draw(bitmap, probeScale, transparent ? null : "#fff");
+    const blob = await probe.convertToBlob({ type, quality: (qlo + qhi) / 200 });
+    const bytesPerPixel = blob.size / (probe.width * probe.height);
+    return Math.min(1, Math.sqrt(target / (bytesPerPixel * pixels)));
+  }
+
   async function shrink(file, limit, ctx) {
     const range = QUALITY[SU.settings.imageQuality] || QUALITY.high;
     const target = limit * 0.98;
@@ -73,7 +88,7 @@
       const type = useWebp ? "image/webp" : "image/jpeg";
 
       // Start at a size likely to fit, and shrink further only if needed.
-      let scale = Math.min(1, Math.sqrt(target / file.size) * 1.6);
+      let scale = await startScale(file, bitmap, type, target, range, useWebp);
       for (let round = 0; round < 6; round++) {
         const canvas = draw(bitmap, scale, useWebp ? null : "#fff");
         let result = null;

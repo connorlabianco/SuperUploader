@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="zone" style="width:300px;height:200px;border:2px dashed #888">Drop</div>
+<script>
+let depth = 0; window.enters = 0; window.drops = 0;
+zone.addEventListener('dragenter', e => { e.preventDefault(); depth++; window.enters++; zone.classList.add('hover'); });
+zone.addEventListener('dragleave', e => { depth--; if (depth <= 0) { depth = 0; zone.classList.remove('hover'); } });
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', e => { e.preventDefault(); depth = 0; zone.classList.remove('hover'); window.drops++; record('drop', e.dataTransfer.files); });
+window.hovering = () => zone.classList.contains('hover');
+</script>

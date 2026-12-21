@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="zone" style="width:400px;height:300px;border:2px dashed #888">Drag files here to add them to your repository</div>
+<script>
+// Reads dropped items like GitHub's uploader: keeps folder paths from entries.
+window.paths = [];
+async function walk(entry, prefix) {
+  if (entry.isFile) { const f = await new Promise(r => entry.file(r)); window.paths.push(prefix + entry.name); window.blobs.push(f); }
+  else { const rd = entry.createReader(); for (;;) { const b = await new Promise(r => rd.readEntries(r)); if (!b.length) break; for (const c of b) await walk(c, prefix + entry.name + '/'); } }
+}
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', async e => {
+  e.preventDefault();
+  const items = [...e.dataTransfer.items];
+  const entries = items.map(i => i.webkitGetAsEntry && i.webkitGetAsEntry());
+  for (let k = 0; k < items.length; k++) {
+    if (entries[k]) await walk(entries[k], '');
+    else { const f = items[k].getAsFile(); window.paths.push(f.name); window.blobs.push(f); }
+  }
+});
+</script>

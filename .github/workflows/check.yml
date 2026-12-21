@@ -1,0 +1,31 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg qpdf poppler-utils libxml2-utils
+          pip install -r requirements-dev.txt
+          playwright install --with-deps chromium
+      - name: Syntax check
+        run: for f in background.js content/*.js popup/*.js options/*.js shared/*.js sandbox/*.js; do node --check "$f"; done
+      - name: Unit tests
+        run: node --test tests/unit/*.test.js
+      - name: Browser regression suite
+        run: python tests/test_browser.py
+      - name: README matches the reports
+        run: python scripts/make_readme.py --check

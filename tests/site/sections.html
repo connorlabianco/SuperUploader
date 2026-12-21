@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<section id="resume"><h3>Resume</h3><div class="rows"><input type="file" class="up" data-field="resume"></div>
+<button type="button" class="add">Add another file</button></section>
+<section id="cover"><h3>Cover letter</h3><input type="file" id="cover-in" class="up" data-field="cover"></section>
+<div id="shop"><button type="button" id="cart" onclick="window.cart=(window.cart||0)+1">Add file to cart</button></div>
+<script>
+window.cart = 0;
+document.addEventListener('change', e => { if (e.target.classList.contains('up')) record(e.target.dataset.field, e.target.files); });
+document.querySelector('#resume .add').onclick = () => { const i = document.createElement('input'); i.type='file'; i.className='up'; i.dataset.field='resume'; document.querySelector('#resume .rows').appendChild(i); };
+</script>

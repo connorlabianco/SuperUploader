@@ -1,0 +1,4 @@
+<!doctype html><script src="common.js"></script>
+<div class="field"><p>Upload a photo (JPG only). Max file size: 200 KB.</p>
+<input type="file" id="f" accept=".jpg,.jpeg"></div>
+<script>f.addEventListener('change', e => record('limits', f.files));</script>

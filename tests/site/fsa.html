@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<div id="zone" style="width:300px;height:200px;border:2px dashed #888">Drop (file handles)</div>
+<script>
+zone.addEventListener('dragover', e => e.preventDefault());
+zone.addEventListener('drop', async e => {
+  e.preventDefault();
+  const handles = await Promise.all([...e.dataTransfer.items].filter(i => i.kind === 'file').map(i => i.getAsFileSystemHandle()));
+  for (const h of handles) { if (!h) { window.log.push({label:'null-handle'}); continue; } const f = await h.getFile(); record('fsa', [f]); }
+});
+</script>

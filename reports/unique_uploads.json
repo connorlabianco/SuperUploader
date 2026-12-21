@@ -1,0 +1,104 @@
+{
+  "generated": "2026-12-21",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "formats": [
+    {
+      "format": "JPEG",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "PNG",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "WebP (extended)",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "WebP (plain, lossless)",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "WebP (plain, lossy)",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "GIF (animated)",
+      "new_hash_each_upload": true,
+      "content_identical": true,
+      "shows_in_chromium": true
+    },
+    {
+      "format": "PDF",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "PDF (form, bookmarks)",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "MP4",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "MOV",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "M4A",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "MP3",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "Word",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "Excel",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "PowerPoint",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "Zip",
+      "new_hash_each_upload": true,
+      "content_identical": true
+    },
+    {
+      "format": "Plain text",
+      "new_hash_each_upload": false,
+      "content_identical": true
+    }
+  ],
+  "unique_formats": 16,
+  "total_formats": 17
+}

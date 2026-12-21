@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<button id="openbtn" type="button">Open</button>
+<script>
+openbtn.onclick = async () => {
+  try {
+    const handles = await window.showOpenFilePicker({ multiple: true });
+    for (const h of handles) { const f = await h.getFile(); record('fsa', [f]); window.log[window.log.length-1].kind = h.kind; window.log[window.log.length-1].isHandle = h instanceof FileSystemFileHandle; }
+  } catch (e) { window.log.push({ label: 'error', name: String(e) }); }
+};
+</script>

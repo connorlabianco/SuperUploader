@@ -1,0 +1,63 @@
+{
+  "generated": "2026-12-21",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "photo": {
+    "input": {
+      "bytes": 4056057,
+      "width": 4000,
+      "height": 3000
+    },
+    "limit_bytes": 200000,
+    "mozjpeg": {
+      "bytes": 186681,
+      "width": 1407,
+      "height": 1055,
+      "megapixels": 1.48,
+      "psnr_db": 37.45,
+      "seconds_median": 1.01,
+      "runs": 3
+    },
+    "browser_encoder": {
+      "bytes": 195257,
+      "width": 1407,
+      "height": 1055,
+      "megapixels": 1.48,
+      "psnr_db": 36.35,
+      "seconds_median": 0.29,
+      "runs": 3
+    }
+  },
+  "transparent_png": {
+    "input_bytes": 8305639,
+    "limit_bytes": 200000,
+    "bytes": 174232,
+    "type": "image/webp",
+    "width": 1548,
+    "height": 1548,
+    "input_width": 1800,
+    "input_height": 1800,
+    "transparency_kept": true,
+    "seconds": 1.3
+  },
+  "video": {
+    "input": {
+      "bytes": 2685196,
+      "width": 1280,
+      "height": 720,
+      "seconds_long": 10.0
+    },
+    "limit_bytes": 1000000,
+    "bytes": 922612,
+    "type": "video/mp4",
+    "codec": "h264",
+    "width": 854,
+    "height": 480,
+    "seconds_long": 10.0,
+    "seconds": 2.4
+  }
+}

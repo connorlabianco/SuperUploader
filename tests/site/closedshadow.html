@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<closed-up id="box"></closed-up>
+<script>
+customElements.define('closed-up', class extends HTMLElement {
+  constructor() { super(); const r = this.attachShadow({mode:'closed'});
+    r.innerHTML = '<button id="b" type="button">Upload</button><input type="file" id="f" multiple hidden>';
+    const i = r.getElementById('f'); window.inputEvents = 0;
+    r.getElementById('b').onclick = () => i.click();
+    i.addEventListener('input', () => window.inputEvents++);
+    i.addEventListener('change', () => record('closed', i.files)); }
+});
+</script>

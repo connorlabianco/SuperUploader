@@ -1,0 +1,7 @@
+<!doctype html><script src="common.js"></script>
+<div id="rows"><div><input type="file" class="up"></div></div>
+<button id="plus" type="button" class="btn-x">More…</button>
+<script>
+document.addEventListener('change', e => { if (e.target.classList.contains('up')) record('row'+[...document.querySelectorAll('.up')].indexOf(e.target), e.target.files); });
+plus.onclick = () => { const d=document.createElement('div'); d.innerHTML='<input type="file" class="up">'; rows.appendChild(d); };
+</script>

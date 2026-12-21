@@ -1,0 +1,124 @@
+{
+  "generated": "2026-12-21",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "formats": [
+    {
+      "format": "JPEG",
+      "planted": 34,
+      "recovered_default": 2,
+      "recovered_everything": 0,
+      "kept_by_default": [
+        "ICC_cprt",
+        "ICC_desc"
+      ],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "PNG",
+      "planted": 32,
+      "recovered_default": 2,
+      "recovered_everything": 0,
+      "kept_by_default": [
+        "ICC_cprt",
+        "ICC_desc"
+      ],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "WebP",
+      "planted": 27,
+      "recovered_default": 2,
+      "recovered_everything": 0,
+      "kept_by_default": [
+        "ICC_cprt",
+        "ICC_desc"
+      ],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "PDF",
+      "planted": 19,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "Word",
+      "planted": 23,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "Excel",
+      "planted": 19,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "PowerPoint",
+      "planted": 17,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "MP4 video",
+      "planted": 12,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "MOV (iPhone style)",
+      "planted": 4,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "M4A audio",
+      "planted": 3,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    },
+    {
+      "format": "MP3",
+      "planted": 6,
+      "recovered_default": 0,
+      "recovered_everything": 0,
+      "kept_by_default": [],
+      "still_works_default": true,
+      "still_works_everything": true
+    }
+  ],
+  "total": {
+    "planted": 196,
+    "recovered_default": 6,
+    "recovered_everything": 0
+  }
+}

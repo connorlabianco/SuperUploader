@@ -10,3 +10,12 @@ Thumbs.db
 *.zip
 *.crx
 *.pem
+
+# Test outputs and builds
+tests/.work/
+dist/
+__pycache__/
+node_modules/
+
+# Test fixtures are kept even when they match the patterns above
+!tests/fixtures/**
