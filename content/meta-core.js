@@ -37,6 +37,7 @@
     order: 30,
     wants: (file) => SU.settings.removeMetadata && mightClean(file),
     async run(file, ctx) {
+      if (file.size === 0) return file; // empty files have no metadata to remove
       const bytes = new Uint8Array(await file.arrayBuffer());
       const cleaner = cleanerFor(file, bytes);
       if (!cleaner) {

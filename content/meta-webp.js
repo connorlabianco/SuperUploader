@@ -13,6 +13,9 @@
     return out;
   }
 
+  // Chunks that make up the image itself.
+  const IMAGE = new Set(["VP8 ", "VP8L", "VP8X", "ALPH", "ANIM", "ANMF"]);
+
   function clean(bytes, opts) {
     const removeAny = SU.photoOptionsOn(opts);
     if (!removeAny && !opts.photoColorProfile && opts.keepRotation) return null;
@@ -39,9 +42,9 @@
         const tiff = ascii(c.data, 0, 4) === "Exif" ? c.data.subarray(6) : c.data;
         const cleaned = SU.filterExif(tiff, opts);
         if (cleaned) kept.push(riffChunk("EXIF", cleaned));
-      } else {
+      } else if (IMAGE.has(c.type) || !removeAny) {
         kept.push(c.raw);
-      }
+      } // else: an app's private chunk, which can hold anything
     }
 
     const size = 12 + kept.reduce((s, p) => s + p.length, 0);

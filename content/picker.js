@@ -7,7 +7,28 @@
   // The real element that was clicked, even inside open shadow DOM.
   const realTarget = (e) => (e.composedPath ? e.composedPath()[0] : e.target);
 
+  // Upload boxes inside "closed" web components are hidden from pages and
+  // from the window's listeners. Chrome lets extensions reach those
+  // components, so when a click passes through one, SuperUploader listens
+  // inside it too. (Added during the click's way down, so it hears this
+  // same click.)
+  const watchedRoots = new WeakSet();
+  function watchClosedRoots(e) {
+    if (!chrome.dom || !chrome.dom.openOrClosedShadowRoot) return;
+    for (const node of e.composedPath()) {
+      if (!(node instanceof Element) || node.shadowRoot) continue; // open: already visible
+      const root = chrome.dom.openOrClosedShadowRoot(node);
+      if (!root || watchedRoots.has(root)) continue;
+      watchedRoots.add(root);
+      root.addEventListener("click", onClick, true);
+      root.addEventListener("input", onInputEvent, true);
+      root.addEventListener("change", onChange, true);
+      root.addEventListener("cancel", onCancel, true);
+    }
+  }
+
   function onClick(e) {
+    watchClosedRoots(e);
     const input = realTarget(e);
     if (!SU.isFileInput(input) || SU.dispatching) return;
 
@@ -16,9 +37,21 @@
 
     if (!SU.isOn()) return;
 
+    // The site made this box for picking folders. Leave it alone so the
+    // site keeps each file's folder path.
+    if (input.webkitdirectory && !input.dataset.suFolder) return;
+
     // Remember what the site originally allowed, then allow multiple files.
     if (!input.dataset.suMultiple) input.dataset.suMultiple = input.multiple ? "1" : "0";
     input.multiple = true;
+
+    // A "change" event doesn't cross a shadow root's edge, so the window
+    // listener never sees a change from a box inside one. Listen on the box
+    // itself (capture, so it runs before the site's own listeners).
+    if (input.getRootNode() !== document && !input.dataset.suShadow) {
+      input.dataset.suShadow = "1";
+      input.addEventListener("change", onChange, true);
+    }
 
     if (SU.onPickerOpen) SU.onPickerOpen(input, e);
   }
@@ -71,19 +104,59 @@
   SU.handlePick = async function (input, files, opts = {}) {
     const origMultiple = opts.origMultiple ?? input.multiple;
     const ctx = SU.makeContext(input, { origMultiple, ...opts });
-    if (SU.prepareFiles) files = SU.prepareFiles(files, ctx);
+    if (SU.prepareFiles) files = await SU.prepareFiles(files, ctx);
     if (files.length === 0) {
       input.value = "";
       return;
     }
     try {
-      const zip = SU.decideZip ? await SU.decideZip(files, ctx) : false;
+      // Too many files for the site, or a big folder: ask first.
+      if (SU.checkFileCount) {
+        const answer = await SU.checkFileCount(files, ctx, input);
+        if (!answer) {
+          input.value = "";
+          return;
+        }
+        files = answer.files;
+      }
+      // A folder dropped on an upload box is zipped only when "Zip dropped
+      // folders" is on (otherwise it never reaches here).
+      let zip;
+      if (ctx.forceZip) zip = Boolean(SU.makeZip);
+      else if (opts.folderDrop) zip = Boolean(SU.settings.zipDroppedFolders && SU.makeZip);
+      else if (SU.review) {
+        // Several files: show the review list (remove files, zip, cancel).
+        const answer = await SU.review(files, ctx);
+        if (!answer) {
+          input.value = "";
+          return;
+        }
+        files = answer.files;
+        zip = answer.zip;
+        if (!files.length) {
+          input.value = "";
+          return;
+        }
+      } else zip = false;
       if (zip) ctx.zipping = true;
       let list = await SU.runProcessors(files, ctx);
       if (zip && list.length) list = [await SU.makeZip(list, ctx)];
       await SU.deliver(input, list, ctx);
     } catch (err) {
+      if (SU.progress) SU.progress.stop();
+      if (err === SU.CANCELLED) {
+        if (!ctx.delivered) input.value = "";
+        SU.say(ctx.delivered
+          ? `Cancelled. ${ctx.delivered} of ${files.length} files were added.`
+          : "Upload cancelled. No files were added.");
+        return;
+      }
       console.error("[SuperUploader]", err);
+      // Never send files twice: if some already went in, stop there.
+      if (ctx.delivered) {
+        SU.say("Something went wrong, so the remaining files weren't added.");
+        return;
+      }
       SU.say("Something went wrong, so your files were added unchanged.");
       SU.setFiles(input, origMultiple ? files : files.slice(0, 1));
     }
@@ -97,6 +170,7 @@
     }
     if (ctx.origMultiple || files.length === 1) {
       SU.setFiles(input, files);
+      ctx.delivered = files.length;
       if (SU.progress) SU.progress.finished(files.length);
       return;
     }

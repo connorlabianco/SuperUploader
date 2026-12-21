@@ -73,7 +73,9 @@
     window.addEventListener("keydown", onKey, true);
   }
 
-  chrome.runtime.onMessage.addListener((msg) => {
-    if (msg.type === "su-teach") start();
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type !== "su-teach") return;
+    start();
+    sendResponse({ started: true });
   });
 })();

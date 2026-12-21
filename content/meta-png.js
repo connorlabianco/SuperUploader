@@ -1,5 +1,6 @@
 // PNG metadata: removes text chunks (which can hold XMP, author, software
-// and dates), the time chunk and EXIF. Image data is copied unchanged.
+// and dates), the time chunk, EXIF, apps' private chunks, and anything
+// after the end of the image. Image data is copied unchanged.
 
 (function () {
   const SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -26,6 +27,12 @@
     return out;
   }
 
+  // Chunks that only describe how to show the image. Any other optional
+  // chunk (lowercase first letter) is an app's private data and can hold
+  // anything, so it's removed along with the rest of the metadata.
+  const SAFE = new Set(["IHDR", "PLTE", "IDAT", "IEND", "tRNS", "gAMA", "cHRM", "sRGB", "sBIT", "bKGD",
+    "pHYs", "hIST", "sPLT", "acTL", "fcTL", "fdAT", "cICP", "mDCv", "cLLi", "iCCP", "tIME", "eXIf"]);
+
   function clean(bytes, opts) {
     const removeAny = SU.photoOptionsOn(opts);
     if (!removeAny && !opts.photoColorProfile && opts.keepRotation) return null;
@@ -40,11 +47,15 @@
       if (end > bytes.length) throw SU.cleanError("the file is damaged");
       let keep = true;
       if (type === "tEXt" || type === "zTXt" || type === "iTXt") keep = !removeAny;
+      else if (!SAFE.has(type) && type[0] >= "a") keep = !removeAny;
       else if (type === "tIME") keep = !opts.photoDates;
       else if (type === "iCCP") keep = !opts.photoColorProfile;
       else if (type === "eXIf") {
         keep = false;
-        const tiff = SU.filterExif(bytes.subarray(pos + 8, pos + 8 + len), opts);
+        let data = bytes.subarray(pos + 8, pos + 8 + len);
+        // Some apps start the block with "Exif\0\0".
+        if (String.fromCharCode(...data.subarray(0, 4)) === "Exif") data = data.subarray(6);
+        const tiff = SU.filterExif(data, opts);
         if (tiff) parts.push(chunk("eXIf", tiff));
       }
       if (keep) parts.push(bytes.subarray(pos, end));

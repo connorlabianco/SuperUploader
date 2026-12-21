@@ -46,6 +46,20 @@ body {
   cursor: pointer;
 }
 
+.notice {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--divider);
+  line-height: 1.4;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice .link-button {
+  margin-top: 6px;
+}
+
 .row {
   display: flex;
   align-items: center;

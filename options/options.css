@@ -120,7 +120,21 @@ h1 {
   border-top: 1px solid var(--divider);
 }
 
+.card-intro,
+.card .note {
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 18px;
+  margin: 0;
+  padding: 0 20px 8px;
+}
+.card .note {
+  border-top: 1px solid var(--divider);
+  padding: 10px 20px 12px;
+}
+
 .card h2 + .row,
+.card-intro + .row,
 .card > .row:first-child {
   border-top: none;
 }

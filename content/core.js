@@ -2,7 +2,8 @@
 // of the content script. Each feature lives in its own file and plugs in
 // through the SU object, so features can be added one at a time.
 
-const SU = (globalThis.SU = {
+// "var" so this can be loaded again into an open page after an update.
+var SU = (globalThis.SU = {
   settings: suMerge(SU_DEFAULTS, {}),
 
   // True while SuperUploader itself is putting files into the page, so our
@@ -24,11 +25,21 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync") suGetSettings().then((s) => (SU.settings = s));
 });
 
-// Is SuperUploader on for this site?
+// Is SuperUploader on for this site? Also false when the extension was
+// reloaded or removed since this page loaded, so a leftover copy of this
+// script never gets in the way of the new one.
 SU.isOn = function () {
+  if (!chrome.runtime || !chrome.runtime.id) return false;
   const s = SU.settings;
   return s.enabled && !s.disabledSites.includes(location.hostname);
 };
+
+// Lets the popup check that SuperUploader is running on this page.
+if (window === window.top) {
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type === "su-ping") sendResponse({ running: true, on: SU.isOn() });
+  });
+}
 
 SU.sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -83,11 +94,17 @@ SU.addProcessor = function (processor) {
 SU.wouldProcess = (files) =>
   files.some((f) => SU.processors.some((p) => p.wants(f)));
 
-// Runs every file through the processors in order.
+// Thrown to stop an upload the user cancelled.
+SU.CANCELLED = new Error("cancelled by the user");
+
+// Runs every file through the processors in order. Big batches show
+// progress with a Cancel button, and stop as soon as it's clicked.
 SU.runProcessors = async function (files, ctx) {
   const out = [];
-  for (const original of files) {
-    let file = original;
+  for (let i = 0; i < files.length; i++) {
+    if (ctx.cancelled) throw SU.CANCELLED;
+    if (SU.progress && files.length >= SU.BIG_BATCH) SU.progress.preparing(i + 1, files.length, ctx);
+    let file = files[i];
     for (const p of SU.processors) {
       if (!file) break;
       if (!p.wants(file)) continue;
@@ -100,8 +117,16 @@ SU.runProcessors = async function (files, ctx) {
     }
     if (file) out.push(file);
   }
+  if (ctx.cancelled) throw SU.CANCELLED;
   return out;
 };
+
+// From this many files, progress (with Cancel) is always shown.
+SU.BIG_BATCH = 10;
+
+// Files SuperUploader already re-encoded (shrunk or re-saved), so they
+// aren't re-encoded a second time.
+SU.reencoded = new WeakSet();
 
 // Shared details about one upload, passed to every processor.
 SU.makeContext = function (input, extra = {}) {
@@ -109,6 +134,8 @@ SU.makeContext = function (input, extra = {}) {
     input,                                  // the upload box, or null for a drop zone
     accept: input ? input.accept : "",      // file types the box accepts
     answers: {},                            // remembers "Yes to all" per question
+    cancelled: false,                       // set by the Cancel button
+    delivered: 0,                           // files already handed to the site
     ...extra,
   };
 };

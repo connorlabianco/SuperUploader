@@ -122,6 +122,39 @@ if (addSite) {
 
 chrome.storage.onChanged.addListener(renderSites);
 
+// --- Where SuperUploader works (Chrome permissions) ------------------------
+
+const ALL = "*://*/*";
+
+async function renderAccess() {
+  const { origins = [] } = await chrome.permissions.getAll();
+  const web = origins.filter((o) => /^(\*|https?):\/\//.test(o));
+  const all = web.includes(ALL);
+  const banner = document.getElementById("access-banner");
+  if (banner) banner.hidden = web.length > 0;
+  const status = document.getElementById("access-status");
+  if (!status) return;
+  status.textContent = all ? "On all websites" : web.length ? "Only on sites you choose" : "Not on any site yet";
+  for (const b of document.querySelectorAll(".all-sites-on")) b.hidden = all;
+  document.getElementById("all-sites-off").hidden = !all;
+  const list = document.getElementById("allowed-list");
+  const sites = web.filter((o) => o !== ALL);
+  list.replaceChildren(
+    ...(sites.length
+      ? sites.map((o) => siteRow(o.replace(/^\w+:\/\/|\/\*$/g, ""), () => chrome.permissions.remove({ origins: [o] }), "Turn off"))
+      : all ? [] : [emptyRow('No sites yet. On a site, open the toolbar popup and tick "On for this site".')])
+  );
+}
+
+for (const b of document.querySelectorAll(".all-sites-on")) {
+  b.addEventListener("click", () => chrome.permissions.request({ origins: [ALL] }));
+}
+const allOff = document.getElementById("all-sites-off");
+if (allOff) allOff.addEventListener("click", () => chrome.permissions.remove({ origins: [ALL] }));
+chrome.permissions.onAdded.addListener(renderAccess);
+chrome.permissions.onRemoved.addListener(renderAccess);
+renderAccess();
+
 // --- About ----------------------------------------------------------------
 
 const version = document.getElementById("version");

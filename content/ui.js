@@ -28,8 +28,24 @@
     }
     button:hover { background: rgba(11,87,208,.06); }
     button:focus-visible { outline: 2px solid #0b57d0; outline-offset: 1px; }
+    .box.wide { width: 380px; margin-left: -60px; }
+    .list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 280px; overflow-y: auto;
+            border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; }
+    .item { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
+    .item + .item { border-top: 1px solid #f1f3f4; }
+    .thumb { width: 36px; height: 36px; flex: none; border-radius: 4px; object-fit: cover; background: #f1f3f4; }
+    .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .meta { color: #5f6368; font-size: 12px; }
+    .flag { color: #8a5a00; background: #fef7e0; border-radius: 3px; padding: 0 4px; font-size: 11px; margin-left: 4px; }
+    .warn { color: #8a5a00; margin-top: 6px; }
+    .remove { border: none; padding: 2px 6px; color: #5f6368; font-size: 16px; line-height: 1; }
     @media (prefers-color-scheme: dark) {
       .box { background: #292a2d; color: #e8eaed; border-color: #3c4043; }
+      .list { border-color: #3c4043; }
+      .item + .item { border-color: #35363a; }
+      .thumb { background: #3c4043; }
+      .meta, .remove { color: #9aa0a6; }
+      .flag, .warn { color: #fdd663; background: transparent; }
       button { color: #8ab4f8; border-color: #5f6368; }
       button:hover { background: rgba(138,180,248,.08); }
       button:focus-visible { outline-color: #8ab4f8; }
@@ -72,8 +88,9 @@
     },
 
     // A message with buttons. Resolves with the chosen button's key.
-    // buttons: [{ key, label }]. Esc picks the last button.
-    ask(text, buttons) {
+    // buttons: [{ key, label }]. The first button has focus, so Enter picks
+    // it. Esc picks `cancelKey` (the last button unless given).
+    ask(text, buttons, cancelKey = buttons[buttons.length - 1].key) {
       return new Promise((resolve) => {
         const el = box(text, "SuperUploader");
         const row = document.createElement("div");
@@ -86,7 +103,7 @@
         function onKey(e) {
           if (e.key === "Escape") {
             e.stopPropagation();
-            choose(buttons[buttons.length - 1].key);
+            choose(cancelKey);
           }
         }
         for (const b of buttons) {
@@ -101,9 +118,33 @@
       });
     },
 
+    // An empty box for custom content (the review list). Returns the box.
+    dialog(title, wide) {
+      const el = box("", title);
+      el.querySelector(".msg").remove();
+      if (wide) el.classList.add("wide");
+      el.setAttribute("role", "dialog");
+      el.setAttribute("aria-label", title);
+      return el;
+    },
+
     // A message box that stays until removed; its text can be changed.
-    panel(text) {
+    // With onCancel, it has a Cancel button.
+    panel(text, onCancel) {
       const el = box(text, "SuperUploader");
+      if (onCancel) {
+        const row = document.createElement("div");
+        row.className = "buttons";
+        const btn = document.createElement("button");
+        btn.textContent = "Cancel";
+        btn.addEventListener("click", () => {
+          btn.disabled = true;
+          btn.textContent = "Cancelling…";
+          onCancel();
+        });
+        row.appendChild(btn);
+        el.appendChild(row);
+      }
       return {
         set(t) { el.querySelector(".msg").textContent = t; },
         remove() { el.remove(); },

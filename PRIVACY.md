@@ -4,7 +4,7 @@ SuperUploader does not collect, store, send or sell any personal data.
 
 ## What happens to your files
 
-When you upload files on a website, SuperUploader may prepare them first: removing hidden metadata, zipping, converting or shrinking them. All of this happens inside your browser, on your computer. Your files are only ever sent to the website you are uploading to, exactly as that website would receive them without SuperUploader.
+When you upload files on a website, SuperUploader may prepare them first: removing hidden metadata, skipping clutter like `node_modules` in folders, zipping, converting or shrinking them. All of this happens inside your browser, on your computer. Your files are only ever sent to the website you are uploading to, exactly as that website would receive them without SuperUploader.
 
 SuperUploader has no servers. It makes no network requests of its own.
 
@@ -14,9 +14,9 @@ Your settings (for example which sites you turned it off for, and which metadata
 
 ## Permissions
 
-- **Read and change data on all websites:** needed to notice when you pick or drop files on any site, and to hand the prepared files to that site.
+- **Read and change data on sites you choose:** SuperUploader asks for nothing at install. It only runs on a site after you turn it on there (with "On for this site" in the popup, which makes Chrome ask you), or on every site if you choose "Turn on for all websites" in settings. It needs this to notice when you pick or drop files, and to hand the prepared files to that site. You can turn sites off again in the popup or on the settings page.
 - **Storage:** saves your settings.
-- **Scripting:** loads the zip and PDF tools into a page only when a feature needs them.
+- **Scripting:** starts SuperUploader on the sites you turned it on for, and loads the zip, PDF and video tools into a page only when a feature needs them.
 - **Active tab:** lets the popup know which site you're on, for "On for this site" and "Teach this site".
 
 ## Contact

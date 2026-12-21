@@ -1,5 +1,5 @@
-// Zip files: builds a .zip from picked files or a folder (keeping folder
-// paths), and asks "Create zip?" when several files are picked.
+// Zip files: builds a .zip from picked files or a folder, keeping folder
+// paths. (The review list in review.js offers it.)
 
 (function () {
   // Makes every path inside the zip unique: "a.txt", "a (2).txt"...
@@ -33,19 +33,4 @@
     return new File([data], name, { type: "application/zip" });
   };
 
-  // Asks whether to zip several picked files. Returns true to zip.
-  SU.decideZip = async function (files, ctx) {
-    if (files.length < 2 || !SU.settings.offerZip || !SU.ui) return false;
-    if (ctx.input && SU.accepts && !SU.accepts(ctx.input.accept, "a.zip", "application/zip")) {
-      return false;
-    }
-    const text = ctx.folderName
-      ? `The folder "${ctx.folderName}" has ${files.length} files.`
-      : `${files.length} files selected.`;
-    const choice = await SU.ui.ask(text, [
-      { key: "zip", label: "Create zip" },
-      { key: "separate", label: "Upload separately" },
-    ]);
-    return choice === "zip";
-  };
 })();

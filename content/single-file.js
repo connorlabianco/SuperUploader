@@ -10,7 +10,9 @@
   }
 
   SU.onlyOneFile = async function (input, files, ctx) {
-    const options = [];
+    // "OK" (keep the one file the site took) comes first, so Enter and Esc
+    // never replace it by accident.
+    const options = [{ key: "ok", label: "OK" }];
 
     if (SU.makeZip && accepts(input, "files.zip", "application/zip")) {
       options.push({ key: "zip", label: `Zip all ${files.length}` });
@@ -24,11 +26,10 @@
     ) {
       options.push({ key: "pdf", label: "Combine into one PDF" });
     }
-    options.push({ key: "ok", label: "OK" });
-
     const choice = await SU.ui.ask(
       `This site only accepts 1 file, so only ${files[0].name} was added.`,
-      options
+      options,
+      "ok"
     );
 
     if (choice === "zip") SU.setFiles(input, [await SU.makeZip(files, ctx)]);

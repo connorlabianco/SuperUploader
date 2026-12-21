@@ -24,6 +24,13 @@
     <main>
       <section id="general">
         <h1>General</h1>
+        <div class="card" id="access-banner" hidden>
+          <div class="row">
+            <span class="text"><span>Choose where SuperUploader works</span>
+              <span class="desc">It's off everywhere until you choose. Turn it on for all websites here, or for one site at a time with "On for this site" in the toolbar popup. Chrome asks you to allow it either way.</span></span>
+            <button type="button" class="all-sites-on">Turn on for all websites</button>
+          </div>
+        </div>
         <div class="card">
           <label class="row">
             <span class="text"><span>Turn on SuperUploader</span>
@@ -31,18 +38,23 @@
             <input type="checkbox" data-key="enabled">
           </label>
           <label class="row">
-            <span class="text"><span>Offer to zip when I pick several files</span>
-              <span class="desc">Asks "Create zip?" when you pick more than one file or a folder.</span></span>
+            <span class="text"><span>Review files before uploading</span>
+              <span class="desc">When you pick several files or a folder, shows them in a list first: remove any, spot duplicates, see if they're over the site's limits, or make a zip instead.</span></span>
             <input type="checkbox" data-key="offerZip">
           </label>
           <label class="row">
             <span class="text"><span>Zip folders I drag in</span>
-              <span class="desc">On: a folder you drag onto an upload box becomes one .zip file. Off: every file in the folder uploads separately.</span></span>
+              <span class="desc">On: folders you drag onto an upload box or drop area become one .zip file. Off: the site gets the folders as they are.</span></span>
             <input type="checkbox" data-key="zipDroppedFolders">
           </label>
           <label class="row">
+            <span class="text"><span>Skip clutter in folders</span>
+              <span class="desc">Leaves out node_modules, .git and similar folders, and anything a .gitignore in the folder lists. You're told how many were skipped.</span></span>
+            <input type="checkbox" data-key="skipJunk">
+          </label>
+          <label class="row">
             <span class="text"><span>Show upload progress</span>
-              <span class="desc">Shows a small box on the page, like "Uploading 3 of 8", while files upload.</span></span>
+              <span class="desc">Shows a small box on the page, like "Uploading 3 of 8", with a Cancel button. Uploads of 10 or more files always show it, so you can cancel them.</span></span>
             <input type="checkbox" data-key="showProgress">
           </label>
           <label class="row">
@@ -99,8 +111,8 @@
         <div class="card">
           <h2>Documents (Word, Excel, PowerPoint)</h2>
           <label class="row">
-            <span class="text"><span>Author and company</span>
-              <span class="desc">Names of who created and last saved the file.</span></span>
+            <span class="text"><span>Author and document details</span>
+              <span class="desc">Who created and last saved it, company, title, keywords, custom properties, the template's folder, and the preview picture. Names on comments and tracked changes become "Author".</span></span>
             <input type="checkbox" data-key="meta.docAuthor">
           </label>
           <label class="row">
@@ -136,14 +148,49 @@
           </label>
           <label class="row">
             <span class="text"><span>Device and dates</span>
-              <span class="desc">The phone or camera used, and when it was recorded. For MP3 files, removes all tags (title, artist and so on).</span></span>
+              <span class="desc">The phone or camera used, the app that recorded it, and when. For MP3 files, removes all tags (title, artist and so on).</span></span>
             <input type="checkbox" data-key="meta.avDeviceDates">
           </label>
         </div>
         <div class="card">
+          <h2>Fingerprints</h2>
+          <p class="card-intro">Details that don't say who you are, but can link a file to your device, the app you used, or your other files.</p>
+          <label class="row">
+            <span class="text"><span>Unique IDs</span>
+              <span class="desc">IDs that Word, Excel and PowerPoint give each document, editing session and slide, the PDF file ID, a photo's unique ID, and content credentials (C2PA) in videos. Shared IDs can show that two files came from the same computer.</span></span>
+            <input type="checkbox" data-key="meta.fpIds">
+          </label>
+          <label class="row">
+            <span class="text"><span>App and encoder names</span>
+              <span class="desc">The app and version that made the file, including the encoder settings written inside videos and the encoder version in MP3s.</span></span>
+            <input type="checkbox" data-key="meta.fpTools">
+          </label>
+          <label class="row">
+            <span class="text"><span>File dates</span>
+              <span class="desc">The file's "last modified" date. Websites can read it, and some (like Google Drive) keep it. Files get the time of upload instead.</span></span>
+            <input type="checkbox" data-key="meta.fpFileDates">
+          </label>
+          <label class="row">
+            <span class="text"><span>Dates and device names in file names<span class="warn">Changes file names</span></span>
+              <span class="desc">"PXL_20240501_183012.jpg" becomes "photo.jpg", and "Invoice 2024-03-15.pdf" becomes "Invoice.pdf". Files inside folders keep their names.</span></span>
+            <input type="checkbox" data-key="meta.fpNames">
+          </label>
+          <label class="row">
+            <span class="text"><span>Re-save photos<span class="warn">Lowers quality slightly</span></span>
+              <span class="desc">Saves JPG, PNG and WebP photos again, which replaces compression details that can identify the camera or editing app. Colors are converted to standard sRGB. Animated images are left as they are.</span></span>
+            <input type="checkbox" data-key="meta.fpResave">
+          </label>
+          <label class="row">
+            <span class="text"><span>Make every upload unique<span class="warn">Changes the file each time</span></span>
+              <span class="desc">Adds a few random characters where apps ignore them (a comment field or empty space), so the same file has a different hash every time you upload it, and sites can't match your uploads by hash. The file looks and works the same. Plain text files are left as they are.</span></span>
+            <input type="checkbox" data-key="meta.fpUnique">
+          </label>
+          <p class="note">Some fingerprints can't be removed by any app without changing what the file shows: the faint sensor pattern every camera leaves in its photos, invisible watermarks, and the content itself.</p>
+        </div>
+        <div class="card">
           <label class="row">
             <span class="text"><span>If metadata can't be removed</span>
-              <span class="desc">For example, a password-protected PDF, or an iPhone HEIC photo.</span></span>
+              <span class="desc">For example, a password-protected PDF.</span></span>
             <select data-key="metaFailure">
               <option value="block">Don't upload, tell me why</option>
               <option value="ask">Ask me</option>
@@ -159,7 +206,7 @@
         <div class="card">
           <label class="row">
             <span class="text"><span>iPhone photos (HEIC) to JPG</span>
-              <span class="desc">Many sites don't accept iPhone's photo format.</span></span>
+              <span class="desc">Many sites don't accept iPhone's photo format. Hidden info can't be removed from HEIC photos directly, so with "Remove metadata" on they're converted to JPG first.</span></span>
             <input type="checkbox" data-key="convert.heic">
           </label>
           <label class="row">
@@ -206,6 +253,11 @@
             </select>
           </label>
           <label class="row">
+            <span class="text"><span>Shrink videos too<span class="warn">Slow</span></span>
+              <span class="desc">Re-encodes a video so it fits the site's limit, using your computer's video encoder. A long video can take several minutes; you can cancel.</span></span>
+            <input type="checkbox" data-key="shrinkVideo">
+          </label>
+          <label class="row">
             <span class="text"><span>Photo quality</span>
               <span class="desc">Higher keeps more detail but may need to make the photo smaller to fit.</span></span>
             <select data-key="imageQuality">
@@ -219,6 +271,16 @@
 
       <section id="sites" hidden>
         <h1>Sites</h1>
+        <div class="card">
+          <h2>Where SuperUploader works</h2>
+          <div class="row">
+            <span class="text"><span id="access-status">Only on sites you choose</span>
+              <span class="desc">Chrome only lets SuperUploader see pages you've allowed. Allowing all websites means it works everywhere without asking each time.</span></span>
+            <button type="button" class="all-sites-on">Turn on for all websites</button>
+            <button type="button" id="all-sites-off" hidden>Only sites I choose</button>
+          </div>
+          <div id="allowed-list"></div>
+        </div>
         <div class="card">
           <h2>Turned off on these sites</h2>
           <div id="disabled-list"></div>

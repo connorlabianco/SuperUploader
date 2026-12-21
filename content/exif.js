@@ -18,8 +18,10 @@
   // Dates and times.
   const DATES = new Set([0x0132, 0x9003, 0x9004, 0x9010, 0x9011, 0x9012, 0x9290, 0x9291, 0x9292]);
   const GPS_DATES = new Set([0x0007, 0x001d]);
-  // Always removed: maker notes hold serial numbers and more.
-  const ALWAYS = new Set([0x927c]);
+  // Always removed: maker notes (serial numbers and more), free-text
+  // description and Windows title/comment/author/keywords/subject tags,
+  // and an XMP block embedded in EXIF (it repeats everything).
+  const ALWAYS = new Set([0x927c, 0x010e, 0x02bc, 0x9c9b, 0x9c9c, 0x9c9d, 0x9c9e, 0x9c9f]);
 
   function readIFD(view, tiffStart, offset, le) {
     const entries = [];
@@ -107,6 +109,7 @@
     const everything = opts.photoLocation && opts.photoCamera && opts.photoDates;
     const keepTag = (tag) =>
       !ALWAYS.has(tag) &&
+      !(opts.fpIds && tag === 0xa420) && // ImageUniqueID
       !(opts.photoCamera && CAMERA.has(tag)) &&
       !(opts.photoDates && DATES.has(tag)) &&
       !(tag === ORIENTATION && !opts.keepRotation) &&

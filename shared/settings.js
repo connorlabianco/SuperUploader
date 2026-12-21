@@ -2,14 +2,17 @@
 // Everything is saved in chrome.storage.sync. Anything the user hasn't
 // changed falls back to these defaults.
 
-const SU_DEFAULTS = {
+// "var" (not const) so this file can be loaded into a page again after
+// SuperUploader is updated, without an "already declared" error.
+var SU_DEFAULTS = {
   // General
   enabled: true,            // SuperUploader on or off everywhere
   disabledSites: [],        // hostnames where the user turned it off
   showProgress: true,       // on-page "Uploading 3 of 8" box
   waitBetweenMs: 1000,      // pause between one-by-one uploads
-  offerZip: true,           // ask "Create zip?" when several files are picked
+  offerZip: true,           // show the review list (with "Create zip") for several files
   zipDroppedFolders: false, // zip folders dragged onto upload boxes
+  skipJunk: true,           // skip node_modules, .git and .gitignore'd files in folders
 
   // Metadata
   removeMetadata: true,
@@ -26,6 +29,14 @@ const SU_DEFAULTS = {
     pdfDates: true,
     avLocation: true,
     avDeviceDates: true,
+    // Fingerprints: details that can link a file to a device, an app,
+    // or other files, without saying who you are.
+    fpIds: true,              // unique IDs (documents, revisions, slides, PDF file ID...)
+    fpTools: true,            // app and encoder names and versions
+    fpFileDates: true,        // the file's "last modified" date
+    fpNames: false,           // dates and device names in file names (changes names)
+    fpResave: false,          // re-save photos (lowers quality slightly)
+    fpUnique: false,          // a different hash for every upload
   },
   metaFailure: "block",     // "block" | "ask" | "upload"
 
@@ -41,6 +52,7 @@ const SU_DEFAULTS = {
   // Compression
   shrink: true,
   shrinkMode: "ask",        // "ask" | "always"
+  shrinkVideo: false,       // re-encode videos over a site's limit (slow)
   imageQuality: "high",     // "high" | "medium" | "low"
 
   // Sites taught with "Teach this site": hostname -> { selector, text }

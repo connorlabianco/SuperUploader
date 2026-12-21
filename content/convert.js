@@ -33,13 +33,19 @@
     order: 10,
     wants: () => SU.converters.length > 0,
     async run(file, ctx) {
-      if (!ctx.input || ctx.zipping || SU.accepts(ctx.accept, file.name, file.type)) return file;
+      if (ctx.zipping) return file;
+      // Metadata can't be removed from HEIC files, so when removal is on they
+      // are converted to JPG first (also on drop zones, where nothing else
+      // would convert them). Otherwise they would be blocked.
+      const needsCleaning = SU.settings.removeMetadata && /\.(heic|heif)$/i.test(file.name);
+      const accepted = !ctx.input || SU.accepts(ctx.accept, file.name, file.type);
+      if (accepted && !needsCleaning) return file;
 
       const conv = SU.converters.find(
         (c) =>
           SU.settings.convert[c.setting] &&
           c.from(file) &&
-          SU.accepts(ctx.accept, "x" + c.ext, c.type)
+          (!ctx.input || SU.accepts(ctx.accept, "x" + c.ext, c.type))
       );
       if (!conv) return file; // nothing we can do; the site will say it's not accepted
 
@@ -47,9 +53,13 @@
         const yes = await SU.askEach(
           ctx,
           "convert",
-          `${file.name} isn't accepted here. Convert it to ${conv.label}?`
+          accepted
+            ? `${file.name} can't have its hidden info removed as it is. Convert it to ${conv.label} first?`
+            : `${file.name} isn't accepted here. Convert it to ${conv.label}?`
         );
-        if (!yes) return null;
+        // Skipped: a file the site accepts goes on as it is, and the
+        // metadata step decides (by the user's setting) what happens to it.
+        if (!yes) return accepted ? file : null;
       }
       try {
         const data = await conv.run(file);
