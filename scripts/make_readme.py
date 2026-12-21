@@ -345,11 +345,11 @@ def main():
     text = build()
     path = REPO / "README.md"
     if "--check" in sys.argv:
-        if path.read_text(encoding="utf-8") != text:
+        if path.read_text(encoding="utf-8").replace("\r\n", "\n") != text:
             sys.exit("README.md is out of date: run python scripts/make_readme.py")
         print("README.md matches the reports")
         return
-    path.write_text(text, encoding="utf-8")
+    path.write_text(text, encoding="utf-8", newline="\n")
     print("wrote README.md")
 
 

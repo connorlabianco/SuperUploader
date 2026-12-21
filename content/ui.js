@@ -14,6 +14,7 @@
       font: 13px/1.4 system-ui, "Segoe UI", Roboto, sans-serif;
     }
     .box {
+      box-sizing: border-box;
       background: #ffffff; color: #1f1f1f;
       border: 1px solid #dadce0; border-radius: 8px;
       box-shadow: 0 2px 6px rgba(0,0,0,.2);
@@ -34,6 +35,8 @@
     .item { display: flex; align-items: center; gap: 8px; padding: 5px 0; }
     .item + .item { border-top: 1px solid #f1f3f4; }
     .thumb { width: 36px; height: 36px; flex: none; border-radius: 4px; object-fit: cover; background: #f1f3f4; }
+    .kind { display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+            font-size: 10px; font-weight: 600; color: #444746; border: 1px solid #dadce0; background: #f8f9fa; }
     .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .meta { color: #5f6368; font-size: 12px; }
     .flag { color: #8a5a00; background: #fef7e0; border-radius: 3px; padding: 0 4px; font-size: 11px; margin-left: 4px; }
@@ -44,6 +47,7 @@
       .list { border-color: #3c4043; }
       .item + .item { border-color: #35363a; }
       .thumb { background: #3c4043; }
+      .kind { color: #c4c7c5; border-color: #5f6368; background: #303134; }
       .meta, .remove { color: #9aa0a6; }
       .flag, .warn { color: #fdd663; background: transparent; }
       button { color: #8ab4f8; border-color: #5f6368; }

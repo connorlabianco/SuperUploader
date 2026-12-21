@@ -1,16 +1,18 @@
 # SuperUploader Privacy Policy
 
+Last updated: December 21, 2026
+
 SuperUploader does not collect, store, send or sell any personal data.
 
 ## What happens to your files
 
-When you upload files on a website, SuperUploader may prepare them first: removing hidden metadata, skipping clutter like `node_modules` in folders, zipping, converting or shrinking them. All of this happens inside your browser, on your computer. Your files are only ever sent to the website you are uploading to, exactly as that website would receive them without SuperUploader.
+When you upload files on a website, SuperUploader may prepare them first: removing hidden metadata, skipping clutter like `node_modules` in folders, zipping, converting or shrinking them. All of this happens inside your browser, on your computer. Your files are sent only to the website you are uploading to, through that website's own upload, the same way they would be without SuperUploader.
 
 SuperUploader has no servers. It makes no network requests of its own.
 
 ## What SuperUploader saves
 
-Your settings (for example which sites you turned it off for, and which metadata to remove) are saved with Chrome's own storage. If you are signed in to Chrome with sync turned on, Chrome syncs them to your other computers. Nobody else can see them.
+Your settings (for example which sites you turned it off for, which metadata to remove, and what you taught it with "Teach this site") are saved with Chrome's own storage. If you are signed in to Chrome with sync turned on, Chrome syncs them to your other computers. Nobody else can see them.
 
 ## Permissions
 

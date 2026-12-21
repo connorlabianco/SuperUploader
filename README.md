@@ -153,13 +153,13 @@ The first PDF and Office file on a page also load pdf-lib or fflate (about 525 K
 
 | Measure | Value |
 |---|---|
-| Content scripts (`content/`) | 3,557 lines |
+| Content scripts (`content/`) | 3,566 lines |
 | Popup and settings page (`popup/`, `options/`) | 916 lines |
 | Service worker, shared settings, sandbox | 260 lines |
 | Tests and benchmarks (`tests/*.py`, `tests/unit/`) | 1,261 lines |
-| Build scripts (`scripts/`) | 347 lines |
+| Build scripts (`scripts/`) | 354 lines |
 | Third-party libraries (`lib/`) | 2.85 MB, loaded only when a feature needs them |
-| Web Store package (`scripts/package.py`, without this README) | 905 KB |
+| Web Store package (`scripts/package.py`, without this README) | 904 KB |
 | Unit tests | 6 (folder reading, `.gitignore` rules, file names) |
 | Browser checks | 20 regression, 18 fingerprint, 11 × 2 forensic cleanings, 17 × 2 unique uploads |
 | CI (`.github/workflows/check.yml`) | Syntax check of every script, unit tests, browser regression suite, README check |

@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.heic binary
+*.webm binary
+*.wasm binary
+*.pdf binary
+*.docx binary
+*.zip binary
+*.db binary
+*.woff2 binary

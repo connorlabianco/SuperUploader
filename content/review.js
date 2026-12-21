@@ -8,7 +8,7 @@
   const MAX_THUMBS = 60;
   const thumbs = new WeakMap(); // file -> preview URL
 
-  // A small preview for images; blank for other files.
+  // A small preview for images. Other files show their type instead.
   async function thumbnail(file) {
     if (!/^image\//.test(file.type)) return null;
     try {
@@ -113,10 +113,15 @@
         list.forEach((f, i) => {
           const li = document.createElement("li");
           li.className = "item";
-          const img = document.createElement("img");
-          img.className = "thumb";
+          // Photos get a small preview; other files show their type.
+          const isImage = /^image\//.test(f.type);
+          const img = document.createElement(isImage ? "img" : "span");
+          img.className = isImage ? "thumb" : "thumb kind";
           img.alt = "";
-          if (thumbs.has(f)) img.src = thumbs.get(f);
+          if (!isImage) {
+            const ext = (f.name.match(/\.([a-z0-9]{1,4})$/i) || [, "File"])[1];
+            img.textContent = ext.toUpperCase();
+          } else if (thumbs.has(f)) img.src = thumbs.get(f);
           else if (i < MAX_THUMBS) {
             thumbnail(f).then((u) => {
               if (!u) return;

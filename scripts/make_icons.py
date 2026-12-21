@@ -54,10 +54,19 @@ def draw_icon(size: int) -> Image.Image:
     return img.resize((size, size), Image.LANCZOS)
 
 
+def store_icon() -> Image.Image:
+    """The 128 px icon: Chrome Web Store guidelines ask for 96 px of
+    artwork with 16 px of transparent padding on each side."""
+    img = Image.new("RGBA", (128, 128), (0, 0, 0, 0))
+    img.paste(draw_icon(96), (16, 16))
+    return img
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     for size in SIZES:
-        draw_icon(size).save(OUT / f"icon{size}.png")
+        icon = store_icon() if size == 128 else draw_icon(size)
+        icon.save(OUT / f"icon{size}.png")
         print(f"wrote icons/icon{size}.png")
 
 

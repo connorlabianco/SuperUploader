@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "SuperUploader",
-  "version": "1.2.1",
-  "description": "Upload many files or whole folders to any site, even ones that take one at a time. Removes hidden metadata, zips, converts and shrinks files locally.",
+  "version": "1.2.2",
+  "description": "Upload many files to any site, even one-file boxes. Removes hidden metadata, and converts or shrinks files, all on your computer.",
   "permissions": [
     "storage",
     "activeTab",
