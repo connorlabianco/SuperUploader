@@ -86,6 +86,17 @@ async function renderSites() {
     );
   }
 
+  const pillHidden = document.getElementById("pill-hidden-list");
+  if (pillHidden) {
+    const sites = settings.pillHiddenSites || [];
+    pillHidden.replaceChildren(
+      ...(sites.length
+        ? sites.map((site) =>
+            siteRow(site, () => suSaveSettings({ pillHiddenSites: sites.filter((s) => s !== site) }), "Show again"))
+        : [emptyRow('None. Hide it on a site with "Hide on this site" in the button\'s menu.')])
+    );
+  }
+
   const taught = document.getElementById("taught-list");
   if (taught) {
     const sites = Object.keys(settings.taughtSites);

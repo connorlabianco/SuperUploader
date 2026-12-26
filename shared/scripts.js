@@ -15,6 +15,8 @@ var SU_PAGE_SCRIPTS = [
     "content/one-by-one.js",
     "content/single-file.js",
     "content/folders.js",
+    "content/boxes.js",
+    "content/super-drop.js",
     "content/dragdrop.js",
     "content/fsa.js",
     "content/libs.js",

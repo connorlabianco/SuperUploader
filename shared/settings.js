@@ -12,6 +12,9 @@ var SU_DEFAULTS = {
   waitBetweenMs: 1000,      // pause between one-by-one uploads
   offerZip: true,           // show the review list (with "Create zip") for several files
   zipDroppedFolders: false, // zip folders dragged onto upload boxes
+  dropTarget: true,         // show SuperUploader's own drop target while dragging files
+  showPill: true,           // show the SuperUpload button on pages with upload boxes
+  pillHiddenSites: [],      // sites where the SuperUpload button was hidden
   skipJunk: true,           // skip node_modules, .git and .gitignore'd files in folders
 
   // Metadata

@@ -30,4 +30,4 @@ jobs:
       - name: Unit tests
         run: node --test tests/unit/*.test.js
       - name: Browser regression suite
-        run: python tests/test_browser.py
+        run: python tests/test_browser.py && python tests/test_super_drop.py

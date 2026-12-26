@@ -48,6 +48,16 @@
             <input type="checkbox" data-key="zipDroppedFolders">
           </label>
           <label class="row">
+            <span class="text"><span>Show a drop target when dragging files</span>
+              <span class="desc">While you drag files over a page, a "Drop here for SuperUploader" box appears. On pages with several upload boxes, each box gets its own target. Dropping there works even on sites that handle drops their own way, like Discord, and takes whole folders.</span></span>
+            <input type="checkbox" data-key="dropTarget">
+          </label>
+          <label class="row">
+            <span class="text"><span>Show the SuperUpload button</span>
+              <span class="desc">A button in the corner of pages that have an upload box, for choosing files or a whole folder. With several boxes, it asks which one. Drag it up or down to move it.</span></span>
+            <input type="checkbox" data-key="showPill">
+          </label>
+          <label class="row">
             <span class="text"><span>Skip clutter in folders</span>
               <span class="desc">Leaves out node_modules, .git and similar folders, and anything a .gitignore in the folder lists. You're told how many were skipped.</span></span>
             <input type="checkbox" data-key="skipJunk">
@@ -280,6 +290,10 @@
             <button type="button" id="all-sites-off" hidden>Only sites I choose</button>
           </div>
           <div id="allowed-list"></div>
+        </div>
+        <div class="card">
+          <h2>SuperUpload button hidden on these sites</h2>
+          <div id="pill-hidden-list"></div>
         </div>
         <div class="card">
           <h2>Turned off on these sites</h2>

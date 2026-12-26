@@ -28,37 +28,42 @@
       <h1>Upload many files where a site takes one.</h1>
       <p class="lede">SuperUploader is a Chrome extension that fills every upload box for you, removes hidden metadata from your files, and shrinks or converts files a site would reject. Everything happens on your computer.</p>
       <p class="actions">
-        <!-- Once the Chrome Web Store listing is live, point this at it and change the text to "Add to Chrome". -->
-        <a class="button" href="https://github.com/connorlabianco/SuperUploader#run-it">Install SuperUploader</a>
+        <a class="button" href="https://chromewebstore.google.com/detail/superuploader/elhlcnmpnicdnbcbeicjpbbnklcjdhjo">Add to Chrome</a>
         <a class="link" href="https://github.com/connorlabianco/SuperUploader">View the source</a>
       </p>
       <figure>
-        <img src="assets/filled.jpg" width="1600" height="993" alt="A rental application form in Chrome where six files, picked at once, each landed in their own upload box.">
+        <img src="assets/filled.jpg" data-play="assets/filled.gif" width="1600" height="993" alt="A rental application form in Chrome where six files, picked at once, each landed in their own upload box.">
       </figure>
+    </section>
+
+    <section class="feature">
+      <h2>Works on sites with their own upload handling.</h2>
+      <p>Some sites, Discord among them, only take files the browser drops itself. Drag files over any page and a SuperUploader drop target appears at the top: drop there, folders included, and the files are cleaned and handed to the site's upload box. The SuperUpload button in the corner does the same for picking files or a whole folder. On a form with several upload boxes, each box gets its own target, and the button asks which box to use.</p>
+      <figure><img src="assets/droptarget.jpg" data-play="assets/droptarget.gif" width="1600" height="993" loading="lazy" alt="A chat app in Chrome with a Drop here for SuperUploader box at the top and a SuperUpload button in the bottom corner."></figure>
     </section>
 
     <section class="feature">
       <h2>Check every file before it uploads.</h2>
       <p>Pick several files and a list shows them first. Remove one, spot duplicates, see which are over the site's limits, or send them as a single zip. Nothing uploads until you click.</p>
-      <figure><img src="assets/review.jpg" width="1600" height="993" loading="lazy" alt="SuperUploader's review list over a form, showing six files with sizes and Upload, Create zip and Cancel buttons."></figure>
+      <figure><img src="assets/review.jpg" data-play="assets/review.gif" width="1600" height="993" loading="lazy" alt="SuperUploader's review list over a form, showing six files with sizes and Upload, Create zip and Cancel buttons."></figure>
     </section>
 
     <section class="feature">
       <h2>Hidden details are removed before the site sees them.</h2>
       <p>Location, camera and phone details, author names, dates, editing history and unique IDs come out of photos, Word, Excel, PowerPoint, PDF, video and audio files. Photo rotation stays, and photos aren't re-saved, so quality doesn't drop. In a forensic test, 196 markers planted across 11 file formats could not be recovered after cleaning.</p>
-      <figure><img src="assets/settings.jpg" width="1600" height="993" loading="lazy" alt="SuperUploader settings, Metadata tab, with Location, Camera and phone details, and Date and time turned on."></figure>
+      <figure><img src="assets/settings.jpg" data-play="assets/settings.gif" width="1600" height="993" loading="lazy" alt="SuperUploader settings, Metadata tab, with Location, Camera and phone details, and Date and time turned on."></figure>
     </section>
 
     <section class="feature">
       <h2>Files that are too big are shrunk to fit.</h2>
       <p>When a site says something like "Max file size: 200 KB", SuperUploader offers to shrink the photo to fit. Here, a 3.3 MB photo became 134 KB. Videos can be shrunk too.</p>
-      <figure><img src="assets/shrink.jpg" width="1600" height="993" loading="lazy" alt="A prompt reading: living-room.jpg is 3.3 MB. The limit is 200 KB. Shrink it? with Yes, Yes to all and Skip."></figure>
+      <figure><img src="assets/shrink.jpg" data-play="assets/shrink.gif" width="1600" height="993" loading="lazy" alt="A prompt reading: living-room.jpg is 3.3 MB. The limit is 200 KB. Shrink it? with Yes, Yes to all and Skip."></figure>
     </section>
 
     <section class="feature">
       <h2>Files a site won't take are converted.</h2>
       <p>iPhone HEIC photos become JPG, and documents become PDF, when that's all a site accepts. SuperUploader asks first, with "Yes to all" for a batch.</p>
-      <figure><img src="assets/convert.jpg" width="1600" height="993" loading="lazy" alt="A prompt reading: IMG_5531.heic isn't accepted here. Convert it to JPG? with Yes, Yes to all and Skip."></figure>
+      <figure><img src="assets/convert.jpg" data-play="assets/convert.gif" width="1600" height="993" loading="lazy" alt="A prompt reading: IMG_5531.heic isn't accepted here. Convert it to JPG? with Yes, Yes to all and Skip."></figure>
     </section>
 
     <section class="closing">
@@ -75,5 +80,26 @@
       <a href="https://github.com/connorlabianco/SuperUploader">GitHub</a>
     </nav>
   </footer>
+  <script>
+    // Each picture shows SuperUploader at work while the pointer is over
+    // it, or after a tap on touch screens. The still comes back after.
+    for (const img of document.querySelectorAll("img[data-play]")) {
+      const still = img.src;
+      let gif = null, url = null, on = false;
+      const play = async () => {
+        on = true;
+        if (!gif) gif = fetch(img.dataset.play).then((r) => r.blob()).catch(() => null);
+        const blob = await gif;
+        if (!blob || !on) return;
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(blob); // a new address starts it from the beginning
+        img.src = url;
+      };
+      const stop = () => { on = false; img.src = still; };
+      img.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(); });
+      img.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") stop(); });
+      img.addEventListener("click", (e) => { if (e.pointerType !== "mouse") on ? stop() : play(); });
+    }
+  </script>
 </body>
 </html>

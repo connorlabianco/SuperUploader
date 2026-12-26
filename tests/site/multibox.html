@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Job application (three upload boxes)</title>
+<style>
+  body { margin: 0; font: 15px system-ui, sans-serif; background: #f6f7f9; color: #1f2328; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  .form-group { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+  .form-group > label, .form-group > h3 { display: block; font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+  .zone { border: 2px dashed #8c959f; border-radius: 8px; padding: 22px; text-align: center; color: #57606a; cursor: pointer; }
+  .zone input { display: none; }
+  .hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .files { margin-top: 8px; font-size: 13px; color: #57606a; }
+</style></head>
+<body><main>
+<h1>Apply: Product designer</h1>
+
+<!-- A plain, visible input with a <label for>. Takes one file. -->
+<div class="form-group" id="g-resume">
+  <label for="resume">Resume <span>*</span></label>
+  <input id="resume" type="file" accept=".pdf,.doc,.docx">
+</div>
+
+<!-- A drop zone with a hidden input inside; the name is a heading. -->
+<div class="form-group" id="g-cover">
+  <h3>Cover letter</h3>
+  <label class="zone" id="cover-zone">Drag a file here or browse
+    <input id="cover" type="file" accept=".pdf,.doc,.docx,.txt">
+  </label>
+</div>
+
+<!-- A hidden input behind a button; the name is a heading. Takes several files. -->
+<section class="form-group" id="g-portfolio">
+  <h3>Portfolio samples</h3>
+  <button type="button" id="portfolio-btn">Choose files</button>
+  <input id="portfolio" class="hidden-input" type="file" multiple>
+  <div class="files" id="portfolio-list">Up to 10 files.</div>
+</section>
+</main>
+<script src="common.js"></script>
+<script>
+  for (const id of ["resume", "cover", "portfolio"]) {
+    const input = document.getElementById(id);
+    input.addEventListener("change", () => record(id, input.files));
+  }
+  document.getElementById("portfolio-btn").onclick = () => document.getElementById("portfolio").click();
+</script>
+</body></html>

@@ -30,7 +30,7 @@
   function onClick(e) {
     watchClosedRoots(e);
     const input = realTarget(e);
-    if (!SU.isFileInput(input) || SU.dispatching) return;
+    if (!SU.isFileInput(input) || SU.dispatching || input.dataset.suOwn) return;
 
     // One-by-one uploads wait for the site's next upload box (see one-by-one.js).
     if (SU.claimNextInput && SU.claimNextInput(input, e)) return;

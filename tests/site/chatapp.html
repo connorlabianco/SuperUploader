@@ -1,0 +1,45 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Chat app (Discord-like)</title>
+<style>
+  body { margin: 0; font: 15px system-ui, sans-serif; background: #313338; color: #dbdee1; height: 100vh; display: flex; flex-direction: column; }
+  #messages { flex: 1; padding: 16px; }
+  #composer { display: flex; gap: 8px; margin: 16px; padding: 10px; background: #383a40; border-radius: 8px; }
+  #plus { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #b5bac1; font-size: 20px; }
+  #text { flex: 1; background: none; border: 0; color: inherit; font: inherit; outline: none; }
+  #overlay { position: fixed; inset: 0; background: rgba(88,101,242,.92); color: #fff; display: none;
+             align-items: center; justify-content: center; font-size: 28px; z-index: 2147483647; }
+  #error { color: #f23f43; padding: 0 16px; }
+</style></head>
+<body>
+<div id="messages">#general</div>
+<div id="error"></div>
+<div id="composer">
+  <button id="plus" type="button" aria-label="Upload a file">+</button>
+  <input id="hidden" class="file-input" type="file" multiple style="display:none">
+  <div id="text" contenteditable="true">Message #general</div>
+</div>
+<div id="overlay">Upload to #general</div>
+<script src="common.js"></script>
+<script>
+  // Like Discord: one hidden input behind "+", a full-window drop overlay,
+  // and drops are only taken when the browser made them (isTrusted).
+  const input = document.getElementById("hidden");
+  document.getElementById("plus").onclick = () => input.click();
+  input.addEventListener("change", () => record("input", input.files));
+  let depth = 0;
+  window.addEventListener("dragenter", (e) => { e.preventDefault(); depth++; overlay.style.display = "flex"; });
+  window.addEventListener("dragleave", () => { if (--depth <= 0) { depth = 0; overlay.style.display = "none"; } });
+  window.addEventListener("dragover", (e) => e.preventDefault());
+  window.addEventListener("drop", (e) => {
+    e.preventDefault(); depth = 0; overlay.style.display = "none";
+    if (!e.isTrusted) return;                       // ignores replayed drops
+    const items = [...e.dataTransfer.items];
+    if (items.some((i) => i.webkitGetAsEntry && i.webkitGetAsEntry() && i.webkitGetAsEntry().isDirectory)) {
+      document.getElementById("error").textContent = "You can't upload folders.";
+      return;
+    }
+    record("drop", e.dataTransfer.files);
+  });
+  window.overlayShown = () => overlay.style.display === "flex";
+</script>
+</body></html>

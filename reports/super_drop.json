@@ -1,0 +1,85 @@
+{
+  "generated": "2026-12-26",
+  "environment": {
+    "chromium": "158.0.0.0",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cores": 2,
+    "os": "Linux 6.18.44"
+  },
+  "passed": 18,
+  "total": 18,
+  "checks": [
+    {
+      "check": "Old route: a photo dropped on the page itself is lost (the site ignores replayed drops)",
+      "passed": true
+    },
+    {
+      "check": "Drop target appears on top of the site's drop overlay while dragging",
+      "passed": true
+    },
+    {
+      "check": "Drop target hides again when the drag stops",
+      "passed": true
+    },
+    {
+      "check": "Photo dropped on the target reaches the site through its upload box",
+      "passed": true
+    },
+    {
+      "check": "That photo arrives cleaned (smaller than the original)",
+      "passed": true
+    },
+    {
+      "check": "The site's drop overlay closes afterwards",
+      "passed": true
+    },
+    {
+      "check": "Folder dropped on the target: every file arrives (the site itself refuses folders)",
+      "passed": true
+    },
+    {
+      "check": "SuperUpload button shows on a page with an upload box",
+      "passed": true
+    },
+    {
+      "check": "Button: Choose files sends both files through the site's upload box",
+      "passed": true
+    },
+    {
+      "check": "Button: Choose a folder sends every file in it",
+      "passed": true
+    },
+    {
+      "check": "No SuperUpload button on a page without an upload box",
+      "passed": true
+    },
+    {
+      "check": "Three boxes: a file dropped on the cover box's target goes to that box",
+      "passed": true
+    },
+    {
+      "check": "Three boxes: a file dropped on the portfolio box's target goes to that box",
+      "passed": true
+    },
+    {
+      "check": "Three boxes: dropped on the main target, a list asks which box, and the one chosen gets the file",
+      "passed": true
+    },
+    {
+      "check": "Button: the box used last on this page is listed first",
+      "passed": true
+    },
+    {
+      "check": "Button: Pick on the page sends the files to the box clicked",
+      "passed": true
+    },
+    {
+      "check": "Button: Esc on the list uploads nothing",
+      "passed": true
+    },
+    {
+      "check": "Both can be turned off in settings",
+      "passed": true
+    }
+  ]
+}
